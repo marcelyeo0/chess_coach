@@ -21,7 +21,14 @@ export default defineConfig({
   projects: [
     {
       name: 'chromium',
+      testIgnore: /screenshots\.spec\.ts/,
       use: { ...devices['Desktop Chrome'], viewport: { width: 1400, height: 1000 } },
+    },
+    {
+      // README screenshots: `npm run screenshots` writes them to docs/screenshots/.
+      name: 'screenshots',
+      testMatch: /screenshots\.spec\.ts/,
+      use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 1000 } },
     },
   ],
   webServer: [
