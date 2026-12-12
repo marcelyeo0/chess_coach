@@ -1,0 +1,10 @@
+dist
+dist-server
+coverage
+node_modules
+docs/maquette
+graphify-out
+public/pieces
+package-lock.json
+docs/PROMPT_CLAUDE_CODE.md
+README.md
