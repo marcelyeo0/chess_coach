@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Revue de partie coup par coup</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#312e2b}
+a{color:#bababa}a:hover{color:#ffffff}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #312e2b; color: #ffffff; font-family: Inter, system-ui, sans-serif; display: flex; flex-wrap: wrap; align-items: stretch">
+  <div style="flex: 1 1 200px; max-width: 220px; background: #262421">
+    <dc-import name="Sidebar" active="review" hint-size="100%,420px"></dc-import>
+  </div>
+  <main style="flex: 999 1 560px; min-width: 0; padding: 20px 24px 32px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+
+    <section aria-label="Échiquier" style="flex: 1 1 520px; max-width: 640px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; align-items: center; gap: 12px">
+        <div style="width: 40px; height: 40px; border-radius: 6px; background: #ebecd0; display: flex; align-items: center; justify-content: center"><img src="/_blob/ddab325e74ec897382073582cc585e17" alt="" style="width: 34px; height: 34px"></div>
+        <span style="flex-grow: 1; font-weight: 700; font-size: 15px">Bot Fou <span style="color: #bababa; font-weight: 500">(1 400)</span></span>
+        <span style="font-size: 13px; color: #bababa">Précision 94 %</span>
+      </div>
+      <dc-import name="Board" moves="{{moves}}" arrows="{{arrows}}" hint-size="100%,560px"></dc-import>
+      <div style="display: flex; align-items: center; gap: 12px">
+        <div style="width: 40px; height: 40px; border-radius: 6px; background: #81b64c; display: flex; align-items: center; justify-content: center; font-weight: 800; color: #1b1b1b">M</div>
+        <span style="flex-grow: 1; font-weight: 700; font-size: 15px">Marcel <span style="color: #bababa; font-weight: 500">(1 240)</span></span>
+        <span style="font-size: 13px; color: #bababa">Précision 58 %</span>
+      </div>
+    </section>
+
+    <aside aria-label="Revue de la partie" style="flex: 1 1 380px; min-width: 0; background: #262522; border-radius: 12px; padding: 18px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px">
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <h1 style="margin: 0; font-size: 20px; font-weight: 800">Revue de partie</h1>
+        <span style="font-size: 14px; color: #bababa">Défaite · échec et mat au 7e coup · mode test, sans chrono</span>
+      </div>
+
+      <div style="background: #1f1e1c; border-radius: 10px; padding: 10px 12px 8px; display: flex; flex-direction: column; gap: 6px">
+        <span style="font-size: 12px; font-weight: 700; color: #bababa; text-transform: uppercase; letter-spacing: 0.06em">Courbe d'évaluation</span>
+        <svg viewBox="0 0 300 80" style="width: 100%; height: auto; display: block; border-radius: 6px" role="img" aria-label="L'évaluation reste équilibrée jusqu'au coup 4 puis chute après 5. Cxf7">
+          <rect x="0" y="0" width="300" height="80" fill="#403d39"></rect>
+          <polygon points="{{area}}" fill="#e8e6e3"></polygon>
+          <line x1="0" y1="40" x2="300" y2="40" stroke="#8b8987" stroke-width="0.6" stroke-dasharray="3 3"></line>
+          <line x1="{{markX}}" y1="0" x2="{{markX}}" y2="80" stroke="#ffaa00" stroke-width="2"></line>
+        </svg>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+        <sc-for list="{{counts}}" as="k" hint-placeholder-count="4">
+          <div style="background: #2c2a27; border-radius: 8px; padding: 8px; display: flex; flex-direction: column; align-items: center; gap: 4px">
+            <span style="{{k.badge}}">{{k.sym}}</span>
+            <span style="font-size: 18px; font-weight: 800">{{k.n}}</span>
+            <span style="font-size: 11px; color: #bababa; text-align: center">{{k.label}}</span>
+          </div>
+        </sc-for>
+      </div>
+
+      <div style="background: #1f1e1c; border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 8px">
+        <div style="display: flex; align-items: center; gap: 10px">
+          <span style="{{curBadge}}">{{curSym}}</span>
+          <span style="font-size: 17px; font-weight: 800">{{curSan}}</span>
+          <span style="font-size: 13px; font-weight: 700; color: {{curColor}}">{{curLabel}}</span>
+        </div>
+        <sc-if value="{{hasBest}}" hint-placeholder-val="{{true}}">
+          <span style="font-size: 14px; color: #8fe3f5; font-weight: 700">Meilleur coup : {{bestSan}}</span>
+        </sc-if>
+        <span style="font-size: 14px; color: #d4d2cf; line-height: 1.5">{{curNote}}</span>
+        <span style="font-size: 13px; color: #9cc6ff">Réponse du bot : {{reply}}</span>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+        <button type="button" onClick="{{prev}}" style="min-height: 44px; border: 0; border-radius: 8px; background: #3a3733; color: #ffffff; font-weight: 700; font-size: 14px">‹ Coup précédent</button>
+        <button type="button" onClick="{{next}}" style="min-height: 44px; border: 0; border-radius: 8px; background: #81b64c; color: #1b1b1b; font-weight: 800; font-size: 14px">Coup suivant ›</button>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 12px; font-weight: 700; color: #bababa; text-transform: uppercase; letter-spacing: 0.06em">Tes coups</span>
+        <sc-for list="{{list}}" as="r" hint-placeholder-count="7">
+          <button type="button" onClick="{{r.pick}}" style="{{r.style}}">
+            <span style="{{r.badge}}">{{r.sym}}</span>
+            <span style="flex-grow: 1; text-align: left; font-weight: 700; color: #ffffff">{{r.san}}</span>
+            <span style="font-size: 13px; color: #bababa">{{r.reply}}</span>
+          </button>
+        </sc-for>
+      </div>
+
+      <div style="display: flex; gap: 16px; font-size: 13px; color: #bababa; flex-wrap: wrap; border-top: 1px solid #3a3733; padding-top: 12px">
+        <span style="display: flex; align-items: center; gap: 6px"><span style="width: 18px; height: 5px; background: #22c3e6; border-radius: 2px"></span>Meilleur coup</span>
+        <span style="display: flex; align-items: center; gap: 6px"><span style="width: 18px; height: 5px; background: #e0453a; border-radius: 2px"></span>Coup joué</span>
+        <span style="margin-left: auto">Coût de la revue : 0,09 €</span>
+      </div>
+    </aside>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
+var PLIES = ['e2e4', 'e7e5', 'g1f3', 'b8c6', 'f1c4', 'c6d4', 'f3e5', 'd8g5', 'e5f7', 'g5g2', 'h1f1', 'g2e4', 'c4e2', 'd4f3'];
+var EVAL = [0.3, 0.3, 0.3, 0.3, 0.3, 0.2, 0.9, -0.8, -0.8, -6, -7, -7, -9, -10, -10];
+var CLS = {
+  th: { label: 'Théorique', sym: 'T', bg: '#a88865', fg: '#1b1b1b', arrow: 'me' },
+  frc: { label: 'Coup forcé', sym: '□', bg: '#8b8987', fg: '#1b1b1b', arrow: 'me' },
+  err: { label: 'Erreur', sym: '?', bg: '#ff8a1f', fg: '#1b1b1b', arrow: 'err' },
+  gaf: { label: 'Gaffe', sym: '??', bg: '#e0453a', fg: '#ffffff', arrow: 'gaf' }
+};
+var MOVES = [
+  { san: '1. e4', cls: 'th', reply: '1… e5', note: 'Coup d’ouverture classique : tu prends le centre et libères la dame et le fou.' },
+  { san: '2. Cf3', cls: 'th', reply: '2… Cc6', note: 'Développe une pièce en attaquant le pion e5.' },
+  { san: '3. Fc4', cls: 'th', reply: '3… Cd4', note: 'Partie italienne : le fou vise f7. Le bot répond par 3… Cd4, un piège connu (Blackburne-Shilling).' },
+  { san: '4. Cxe5 ?', cls: 'err', best: 'f3d4', bestSan: '4. Cxd4', reply: '4… Dg5', note: 'Tu prends l’appât. 4… Dg5 attaque à la fois ton cavalier e5 et le pion g2. 4. Cxd4 exd4 5. O-O gardait une position confortable.' },
+  { san: '5. Cxf7 ??', cls: 'gaf', best: 'c4f7', bestSan: '5. Fxf7+', reply: '5… Dxg2', note: 'La fourchette dame-tour est une illusion : 5… Dxg2 attaque la tour h1 et ouvre ton roi. 5. Fxf7+ limitait les dégâts.' },
+  { san: '6. Tf1', cls: 'frc', reply: '6… Dxe4+', note: 'Seul coup pour sauver la tour, mais la position est déjà perdue.' },
+  { san: '7. Fe2 ??', cls: 'gaf', best: 'd1e2', bestSan: '7. De2', reply: '7… Cf3#', note: 'Le fou e2 est cloué par la dame e4 : 7… Cf3 est échec et mat. 7. De2 évitait le mat immédiat, même si la position restait perdue.' }
+];
+function badge(c, size) {
+  return 'display:inline-flex;align-items:center;justify-content:center;min-width:' + size + 'px;height:' + size + 'px;padding:0 4px;box-sizing:border-box;border-radius:999px;font-size:' + Math.round(size * 0.5) + 'px;font-weight:800;background:' + c.bg + ';color:' + c.fg;
+}
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { i: 4 }; }
+  renderVals() {
+    var self = this, i = this.state.i, mv = MOVES[i], c = CLS[mv.cls];
+    var ply = 2 * i + 1;
+    var pts = EVAL.map(function (e, k) { var v = Math.max(-10, Math.min(10, e)); return (k * 300 / (EVAL.length - 1)).toFixed(1) + ',' + (40 - v * 4).toFixed(1); });
+    var arrows = [{ m: PLIES[2 * i], kind: c.arrow, op: 0.85 }];
+    if (mv.best) arrows.unshift({ m: mv.best, kind: 'best', op: 0.85 });
+    var tally = { th: 0, frc: 0, err: 0, gaf: 0 };
+    MOVES.forEach(function (m) { tally[m.cls]++; });
+    return {
+      moves: PLIES.slice(0, ply), arrows: arrows,
+      area: '0,80 ' + pts.join(' ') + ' 300,80',
+      markX: (ply * 300 / (EVAL.length - 1)).toFixed(1),
+      counts: ['th', 'frc', 'err', 'gaf'].map(function (k) { return { label: CLS[k].label, sym: CLS[k].sym, n: tally[k], badge: badge(CLS[k], 24) }; }),
+      curSan: mv.san, curSym: c.sym, curLabel: c.label, curColor: c.bg, curBadge: badge(c, 30),
+      hasBest: !!mv.best, bestSan: mv.bestSan || '', curNote: mv.note, reply: mv.reply,
+      prev: function () { self.setState({ i: Math.max(0, self.state.i - 1) }); },
+      next: function () { self.setState({ i: Math.min(MOVES.length - 1, self.state.i + 1) }); },
+      list: MOVES.map(function (m, k) {
+        var cc = CLS[m.cls], on = k === i;
+        return { san: m.san, reply: m.reply, sym: cc.sym, badge: badge(cc, 24),
+          style: 'display:flex;align-items:center;gap:10px;width:100%;min-height:40px;padding:6px 10px;border-radius:8px;font-size:14px;border:0;background:' + (on ? '#3a3733' : 'transparent'),
+          pick: function () { self.setState({ i: k }); } };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

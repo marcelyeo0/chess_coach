@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Partie coachée contre un bot</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#312e2b}
+a{color:#bababa}a:hover{color:#ffffff}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #312e2b; color: #ffffff; font-family: Inter, system-ui, sans-serif; display: flex; flex-wrap: wrap; align-items: stretch">
+  <div style="flex: 1 1 200px; max-width: 220px; background: #262421">
+    <dc-import name="Sidebar" active="coach" hint-size="100%,420px"></dc-import>
+  </div>
+
+  <main style="flex: 999 1 560px; min-width: 0; padding: 20px 24px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px">
+
+    <section aria-label="Tableau de bord" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px">
+      <div style="background: #262522; border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 12px; color: #bababa; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em">Classement contre bots</span>
+        <span style="font-size: 26px; font-weight: 800">1 240 <span style="font-size: 13px; color: #81b64c; font-weight: 700">+18 cette semaine</span></span>
+      </div>
+      <div style="background: #262522; border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 12px; color: #bababa; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em">Précision (partie)</span>
+        <span style="font-size: 26px; font-weight: 800">91 %</span>
+      </div>
+      <div style="background: #262522; border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 12px; color: #bababa; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em">Ouverture en cours</span>
+        <span style="font-size: 18px; font-weight: 700; line-height: 1.3">Partie ouverte · 1.e4 e5</span>
+      </div>
+      <div style="background: #262522; border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 12px; color: #bababa; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em">Cadence</span>
+        <span style="font-size: 18px; font-weight: 700; line-height: 1.3">Rapide 10 min · chrono activé</span>
+      </div>
+    </section>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+
+      <section aria-label="Échiquier" style="flex: 1 1 520px; max-width: 640px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+        <div style="display: flex; align-items: center; gap: 12px">
+          <div style="width: 40px; height: 40px; border-radius: 6px; background: #ebecd0; display: flex; align-items: center; justify-content: center"><img src="/_blob/ddab325e74ec897382073582cc585e17" alt="" style="width: 34px; height: 34px"></div>
+          <div style="flex-grow: 1; display: flex; flex-direction: column"><span style="font-weight: 700; font-size: 15px">Bot Fou <span style="color: #bababa; font-weight: 500">(1 400)</span></span><span style="font-size: 12px; color: #bababa">Noirs · intermédiaire</span></div>
+          <div style="background: #262421; color: #bababa; font-weight: 700; font-size: 22px; padding: 6px 14px; border-radius: 6px; font-variant-numeric: tabular-nums">9:15</div>
+        </div>
+        <div style="display: flex; gap: 10px">
+          <div role="img" aria-label="Barre d'évaluation : {{evalLabel}}" style="width: 22px; flex-shrink: 0; border-radius: 4px; overflow: hidden; background: #403d39; display: flex; flex-direction: column; justify-content: flex-end">
+            <div style="{{evalFill}}"></div>
+          </div>
+          <div style="flex-grow: 1; min-width: 0">
+            <dc-import name="Board" moves="{{moves}}" arrows="{{arrows}}" hint-size="100%,560px"></dc-import>
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 12px">
+          <div style="width: 40px; height: 40px; border-radius: 6px; background: #81b64c; display: flex; align-items: center; justify-content: center; font-weight: 800; color: #1b1b1b">M</div>
+          <div style="flex-grow: 1; display: flex; flex-direction: column"><span style="font-weight: 700; font-size: 15px">Marcel <span style="color: #bababa; font-weight: 500">(1 240)</span></span><span style="font-size: 12px; color: #bababa">Blancs · à toi de jouer</span></div>
+          <div style="background: #ffffff; color: #262421; font-weight: 800; font-size: 22px; padding: 6px 14px; border-radius: 6px; font-variant-numeric: tabular-nums">9:42</div>
+        </div>
+      </section>
+
+      <aside aria-label="Coach IA" style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+        <div style="background: #262522; border-radius: 12px; padding: 18px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap">
+            <div style="display: flex; align-items: center; gap: 10px">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c07de0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 5.6L20 11l-5.8 2.4L12 19l-2.2-5.6L4 11l5.8-2.4z"></path></svg>
+              <h1 style="margin: 0; font-size: 20px; font-weight: 800">Coach IA</h1>
+            </div>
+            <span style="font-size: 12px; font-weight: 700; color: #1b1b1b; background: #81b64c; padding: 4px 10px; border-radius: 999px">En direct · profondeur 22</span>
+          </div>
+          <p style="margin: 0; font-size: 14px; color: #bababa; line-height: 1.5">Coup 3, aux Blancs. 3 scénarios calculés. Clique sur un scénario pour afficher les flèches, puis avance coup par coup.</p>
+
+          <sc-for list="{{scen}}" as="c" hint-placeholder-count="3">
+            <div style="{{c.cardStyle}}">
+              <button type="button" onClick="{{c.pick}}" style="all: unset; cursor: pointer; display: flex; align-items: center; gap: 12px; width: 100%; box-sizing: border-box">
+                <span style="display: flex; flex-direction: column; gap: 2px; flex-grow: 1">
+                  <span style="font-size: 16px; font-weight: 700; color: #ffffff">{{c.name}}</span>
+                  <span style="font-size: 13px; color: #bababa">{{c.eco}} · {{c.first}} · {{c.tag}}</span>
+                </span>
+                <span style="font-size: 15px; font-weight: 800; color: #1b1b1b; background: #e8e6e3; padding: 4px 8px; border-radius: 6px; font-variant-numeric: tabular-nums">{{c.ev}}</span>
+              </button>
+              <sc-if value="{{c.selected}}" hint-placeholder-val="{{false}}">
+                <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 12px">
+                  <div style="display: flex; flex-wrap: wrap; gap: 6px">
+                    <sc-for list="{{c.steps}}" as="st" hint-placeholder-count="5">
+                      <button type="button" onClick="{{st.pick}}" style="{{st.style}}">{{st.san}}</button>
+                    </sc-for>
+                  </div>
+                  <div style="background: #1f1e1c; border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 6px">
+                    <span style="font-size: 12px; font-weight: 700; color: {{curColor}}; text-transform: uppercase; letter-spacing: 0.06em">{{curWho}} · étape {{stepNum}}/{{stepTotal}}</span>
+                    <span style="font-size: 15px; font-weight: 700">{{curSan}}</span>
+                    <span style="font-size: 14px; color: #d4d2cf; line-height: 1.5">{{curNote}}</span>
+                  </div>
+                  <div style="display: flex; gap: 8px; flex-wrap: wrap">
+                    <button type="button" onClick="{{prev}}" style="flex: 1 1 90px; min-height: 44px; border: 0; border-radius: 8px; background: #3a3733; color: #ffffff; font-weight: 700; font-size: 14px">‹ Précédent</button>
+                    <button type="button" onClick="{{next}}" style="flex: 1 1 90px; min-height: 44px; border: 0; border-radius: 8px; background: #81b64c; color: #1b1b1b; font-weight: 800; font-size: 14px">Suivant ›</button>
+                    <button type="button" onClick="{{reset}}" style="flex: 1 1 140px; min-height: 44px; border: 1px solid #4b4847; border-radius: 8px; background: transparent; color: #d4d2cf; font-weight: 600; font-size: 14px">Position réelle</button>
+                  </div>
+                </div>
+              </sc-if>
+            </div>
+          </sc-for>
+
+          <div style="background: #3d2e1f; border-radius: 10px; padding: 12px 14px; display: flex; gap: 10px; align-items: flex-start">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffaa00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 1px"><path d="M12 3L2 20h20z"></path><path d="M12 10v4M12 17h.01"></path></svg>
+            <div style="display: flex; flex-direction: column; gap: 3px">
+              <span style="font-size: 13px; font-weight: 800; color: #ffc46b">Vigilance</span>
+              <span style="font-size: 14px; color: #f0e2cf; line-height: 1.5">{{risk}}</span>
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 16px; font-size: 13px; color: #bababa; flex-wrap: wrap">
+            <span style="display: flex; align-items: center; gap: 6px"><span style="width: 18px; height: 5px; background: #ffaa00; border-radius: 2px"></span>Ton coup</span>
+            <span style="display: flex; align-items: center; gap: 6px"><span style="width: 18px; height: 5px; background: #4f9cff; border-radius: 2px"></span>Réponse attendue</span>
+            <span style="display: flex; align-items: center; gap: 6px"><span style="width: 18px; height: 5px; background: #ffaa00; opacity: 0.4; border-radius: 2px"></span>Coup suivant</span>
+          </div>
+        </div>
+
+        <!-- Consommation API -->
+        <section aria-label="Consommation de l'API" style="background: #262522; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 14px">
+          <div style="display: flex; align-items: center; gap: 18px; flex-wrap: wrap">
+            <svg width="112" height="112" viewBox="0 0 112 112" role="img" aria-label="Budget mensuel utilisé : 37 %">
+              <circle cx="56" cy="56" r="46" fill="none" stroke="#3a3733" stroke-width="12"></circle>
+              <circle cx="56" cy="56" r="46" fill="none" stroke="#81b64c" stroke-width="12" stroke-linecap="round" stroke-dasharray="107 289" transform="rotate(-90 56 56)"></circle>
+              <text x="56" y="54" text-anchor="middle" fill="#ffffff" font-size="22" font-weight="800" font-family="Inter, sans-serif">37 %</text>
+              <text x="56" y="72" text-anchor="middle" fill="#bababa" font-size="11" font-weight="600" font-family="Inter, sans-serif">du budget</text>
+            </svg>
+            <div style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 6px">
+              <span style="font-size: 13px; font-weight: 700; color: #bababa; text-transform: uppercase; letter-spacing: 0.06em">Conso API ce mois</span>
+              <span style="font-size: 24px; font-weight: 800; font-variant-numeric: tabular-nums">1,84 € <span style="font-size: 14px; color: #bababa; font-weight: 600">/ 5,00 €</span></span>
+              <span style="font-size: 13px; color: #d4d2cf">Cette partie : 0,06 € · 14 appels · 38 k jetons</span>
+            </div>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+            <div style="background: #2c2a27; border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: #bababa">Moteur d'échecs</span><span style="font-size: 14px; font-weight: 700">Local · gratuit</span></div>
+            <div style="background: #2c2a27; border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: #bababa">Explications IA</span><span style="font-size: 14px; font-weight: 700">≈ 0,004 € / coup</span></div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <span style="font-size: 13px; color: #bababa; font-weight: 600">Fréquence d'analyse IA</span>
+            <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+              <button type="button" onClick="{{setEvery}}" style="{{everyStyle}}">À chaque coup</button>
+              <button type="button" onClick="{{setDemand}}" style="{{demandStyle}}">Sur demande</button>
+            </div>
+            <span style="font-size: 13px; color: #d4d2cf">{{freqNote}}</span>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1240}}'>
+var BASE = ['e2e4', 'e7e5', 'g1f3', 'b8c6'];
+var SCEN = [
+  { id: 'ita', name: 'Partie italienne', eco: 'C50', ev: 0.3, tag: 'attaque sur f7',
+    risk: 'Après 3. Fc4, si le bot joue 3… Cd4, ne prends pas e5 : 4. Cxe5?? perd sur 4… Dg5 ! Joue plutôt 4. Cxd4 ou 4. c3.',
+    steps: [
+      { m: 'f1c4', san: '3. Fc4', me: true, note: 'Le fou se place sur la diagonale de f7, le point le plus faible du camp noir (défendu seulement par le roi).' },
+      { m: 'f8c5', san: '3… Fc5', me: false, note: 'Réponse la plus fréquente (Giuoco Piano) : les Noirs copient ton développement.' },
+      { m: 'c2c3', san: '4. c3', me: true, note: 'Prépare d4 pour prendre le centre.' },
+      { m: 'g8f6', san: '4… Cf6', me: false, note: 'Les Noirs développent et attaquent ton pion e4.' },
+      { m: 'd2d4', san: '5. d4', me: true, note: 'Rupture centrale : après 5… exd4 6. cxd4, tu as deux pions au centre et le fou c5 doit reculer.' }
+    ] },
+  { id: 'esp', name: 'Partie espagnole', eco: 'C60', ev: 0.4, tag: 'pression durable',
+    risk: 'Jeu positionnel et long : ne prends pas en c6 trop tôt sans raison, ton fou est plus utile en a4/b3.',
+    steps: [
+      { m: 'f1b5', san: '3. Fb5', me: true, note: 'Le fou attaque le cavalier c6, qui défend le pion e5.' },
+      { m: 'a7a6', san: '3… a6', me: false, note: 'Défense Morphy : les Noirs demandent au fou de se décider.' },
+      { m: 'b5a4', san: '4. Fa4', me: true, note: 'Garde le contact avec c6 sans échanger ; le fou pourra revenir en b3 vers f7.' },
+      { m: 'g8f6', san: '4… Cf6', me: false, note: 'Développe et vise e4.' },
+      { m: 'e1g1', san: '5. O-O', me: true, note: 'Roque : le roi est à l’abri et la tour arrive en e1. Si 5… Cxe4, 6. d4 ou 6. Te1 récupère le pion.' }
+    ] },
+  { id: 'eco', name: 'Partie écossaise', eco: 'C45', ev: 0.2, tag: 'centre ouvert',
+    risk: 'Jeu très ouvert : chaque temps compte. Après 6. e5, surveille la sortie de la dame noire en e7 qui cloue ton pion.',
+    steps: [
+      { m: 'd2d4', san: '3. d4', me: true, note: 'Tu ouvres le centre tout de suite.' },
+      { m: 'e5d4', san: '3… exd4', me: false, note: 'Pratiquement forcé : sinon tu prends en e5.' },
+      { m: 'f3d4', san: '4. Cxd4', me: true, note: 'Tu reprends avec un cavalier centralisé.' },
+      { m: 'g8f6', san: '4… Cf6', me: false, note: 'Contre-attaque sur e4.' },
+      { m: 'd4c6', san: '5. Cxc6', me: true, note: 'Échange qui donne aux Noirs des pions doublés sur la colonne c.' },
+      { m: 'b7c6', san: '5… bxc6', me: false, note: 'Les Noirs reprennent vers le centre.' },
+      { m: 'e4e5', san: '6. e5', me: true, note: 'Tu chasses le cavalier f6 et gagnes de l’espace (variante Mieses).' }
+    ] }
+];
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { sel: 'ita', step: 0, freq: 'every' }; }
+  renderVals() {
+    var self = this, sel = this.state.sel, step = this.state.step;
+    var sc = SCEN.filter(function (s) { return s.id === sel; })[0];
+    var cur = sc.steps[step];
+    var arrows = [{ m: cur.m, kind: cur.me ? 'me' : 'op', op: 0.9 }];
+    if (step + 1 < sc.steps.length) { var nx = sc.steps[step + 1]; arrows.push({ m: nx.m, kind: nx.me ? 'me' : 'op', op: 0.38 }); }
+    var moves = BASE.concat(sc.steps.slice(0, step).map(function (s) { return s.m; }));
+    var evW = Math.max(5, Math.min(95, 50 + sc.ev * 10));
+    var seg = function (on) { return 'min-height:44px;border-radius:8px;font-size:14px;font-weight:700;border:2px solid ' + (on ? '#81b64c' : '#3a3733') + ';background:' + (on ? '#3b4a2a' : '#2c2a27') + ';color:#ffffff'; };
+    var every = this.state.freq === 'every';
+    return {
+      moves: moves, arrows: arrows, risk: sc.risk,
+      evalFill: 'width:100%;background:#f1f1f1;height:' + evW + '%',
+      evalLabel: '+' + sc.ev.toFixed(1) + ' pour les Blancs',
+      scen: SCEN.map(function (s) {
+        var isSel = s.id === sel;
+        return {
+          name: s.name, eco: s.eco, tag: s.tag, first: s.steps[0].san, ev: '+' + s.ev.toFixed(1), selected: isSel,
+          cardStyle: 'border-radius:10px;padding:14px;background:' + (isSel ? '#33312d' : '#2c2a27') + ';border:2px solid ' + (isSel ? '#81b64c' : 'transparent'),
+          pick: function () { self.setState({ sel: s.id, step: 0 }); },
+          steps: s.steps.map(function (st, j) {
+            var active = isSel && j === step;
+            return { san: st.san,
+              style: 'min-height:36px;padding:6px 10px;border-radius:6px;font-size:13px;font-weight:700;border:0;' +
+                (active ? 'background:' + (st.me ? '#ffaa00' : '#4f9cff') + ';color:#1b1b1b' : 'background:#3a3733;color:' + (st.me ? '#ffc46b' : '#9cc6ff')),
+              pick: function () { self.setState({ sel: s.id, step: j }); } };
+          })
+        };
+      }),
+      curSan: cur.san, curNote: cur.note, curWho: cur.me ? 'Ton coup' : 'Réponse probable du bot',
+      curColor: cur.me ? '#ffc46b' : '#9cc6ff', stepNum: step + 1, stepTotal: sc.steps.length,
+      prev: function () { self.setState({ step: Math.max(0, self.state.step - 1) }); },
+      next: function () { self.setState({ step: Math.min(sc.steps.length - 1, self.state.step + 1) }); },
+      reset: function () { self.setState({ step: 0 }); },
+      everyStyle: seg(every), demandStyle: seg(!every),
+      setEvery: function () { self.setState({ freq: 'every' }); },
+      setDemand: function () { self.setState({ freq: 'demand' }); },
+      freqNote: every ? 'Estimation pour une partie de 40 coups : ≈ 0,16 €' : 'L’IA n’explique que quand tu cliques « Analyser » : ≈ 0,03 € par partie'
+    };
+  }
+}
+</script>
+</body>
+</html>

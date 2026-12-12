@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Échiquier</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 100%; aspect-ratio: 1 / 1; container-type: inline-size; border-radius: 4px; overflow: hidden; font-family: Inter, system-ui, sans-serif">
+  <div style="position: absolute; inset: 0; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); grid-template-rows: repeat(8, minmax(0, 1fr))">
+    <sc-for list="{{squares}}" as="s" hint-placeholder-count="64">
+      <div style="{{s.style}}">
+        <span style="position: absolute; top: 3%; left: 5%; font-size: 2.3cqw; font-weight: 700; color: {{s.lc}}">{{s.rl}}</span>
+        <span style="position: absolute; bottom: 2%; right: 6%; font-size: 2.3cqw; font-weight: 700; color: {{s.lc}}">{{s.fl}}</span>
+        <sc-if value="{{s.has}}" hint-placeholder-val="{{false}}">
+          <img src="{{s.img}}" alt="{{s.alt}}" style="position: absolute; inset: 4%; width: 92%; height: 92%">
+        </sc-if>
+      </div>
+    </sc-for>
+  </div>
+  <svg viewBox="0 0 560 560" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none" aria-hidden="true">
+    <defs>
+      <marker id="ah-me" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ffaa00"></path></marker>
+      <marker id="ah-op" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4f9cff"></path></marker>
+      <marker id="ah-best" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#22c3e6"></path></marker>
+      <marker id="ah-err" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a1f"></path></marker>
+      <marker id="ah-gaf" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e0453a"></path></marker>
+    </defs>
+    <sc-for list="{{lines}}" as="a" hint-placeholder-count="1">
+      <line x1="{{a.x1}}" y1="{{a.y1}}" x2="{{a.x2}}" y2="{{a.y2}}" stroke="{{a.stroke}}" stroke-width="13" marker-end="{{a.marker}}" opacity="{{a.op}}"></line>
+    </sc-for>
+  </svg>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"moves":{"editor":null},"arrows":{"editor":null},"hl":{"editor":null},"$preview":{"width":560,"height":560}}'>
+var START = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR';
+var IMG = {
+  K: '/_blob/a22d07622d89f4fb2e559c40e5f4b0fc', Q: '/_blob/164a051315d009dc7e0f06db6a9bbbef', R: '/_blob/2327180e74c8ea18742e6e520dc3ed07',
+  B: '/_blob/127afc713edb06456b3713a8b4fb3964', N: '/_blob/7383421201fb4813cdf639c04207b26f', P: '/_blob/5edb32425a6c02618fefa102f6695263',
+  k: '/_blob/1d168331d25284c64ecf50300b4d5a15', q: '/_blob/e2d574cb8c16e393098d3dfe808c5b5d', r: '/_blob/85d3031f4d46780d0b100035db4d73c2',
+  b: '/_blob/ddab325e74ec897382073582cc585e17', n: '/_blob/3c472459f9b4e4d683670a075e9bc090', p: '/_blob/54a00e65814cee6919a89efc6f8ddcfe'
+};
+var NAMES = { k: 'roi', q: 'dame', r: 'tour', b: 'fou', n: 'cavalier', p: 'pion' };
+var COL = { me: '#ffaa00', op: '#4f9cff', best: '#22c3e6', err: '#ff8a1f', gaf: '#e0453a' };
+function parse(fen) {
+  return fen.split('/').map(function (row) {
+    var out = [];
+    for (var i = 0; i < row.length; i++) {
+      var ch = row[i];
+      if (ch >= '1' && ch <= '8') { for (var k = 0; k < parseInt(ch, 10); k++) out.push(''); } else out.push(ch);
+    }
+    return out;
+  });
+}
+function sq(s) { return { f: s.charCodeAt(0) - 97, r: parseInt(s[1], 10) }; }
+function apply(g, m) {
+  var a = sq(m.slice(0, 2)), b = sq(m.slice(2, 4));
+  var p = g[8 - a.r][a.f];
+  g[8 - a.r][a.f] = '';
+  g[8 - b.r][b.f] = p;
+  if ((p === 'K' || p === 'k') && Math.abs(b.f - a.f) === 2) {
+    var rf = b.f > a.f ? 7 : 0, nf = b.f > a.f ? 5 : 3;
+    g[8 - a.r][nf] = g[8 - a.r][rf];
+    g[8 - a.r][rf] = '';
+  }
+}
+function line(m, kind, op) {
+  var a = sq(m.slice(0, 2)), b = sq(m.slice(2, 4));
+  var x1 = a.f * 70 + 35, y1 = (8 - a.r) * 70 + 35, x2 = b.f * 70 + 35, y2 = (8 - b.r) * 70 + 35;
+  var dx = x2 - x1, dy = y2 - y1, len = Math.sqrt(dx * dx + dy * dy), ux = dx / len, uy = dy / len;
+  return { x1: x1 + ux * 10, y1: y1 + uy * 10, x2: x2 - ux * 30, y2: y2 - uy * 30, stroke: COL[kind] || COL.me, marker: 'url(#ah-' + (COL[kind] ? kind : 'me') + ')', op: op == null ? 0.9 : op };
+}
+class Component extends DCLogic {
+  renderVals() {
+    var moves = this.props.moves ?? ['e2e4', 'e7e5', 'g1f3', 'b8c6'];
+    var arrows = this.props.arrows ?? [{ m: 'f1c4', kind: 'me' }];
+    var g = parse(START);
+    moves.forEach(function (m) { apply(g, m); });
+    var last = moves.length ? moves[moves.length - 1] : '';
+    var hl = this.props.hl ?? (last ? [last.slice(0, 2), last.slice(2, 4)] : []);
+    var squares = [];
+    for (var r = 8; r >= 1; r--) {
+      for (var f = 0; f < 8; f++) {
+        var name = String.fromCharCode(97 + f) + r;
+        var light = (f + r) % 2 === 1;
+        var on = hl.indexOf(name) >= 0;
+        var p = g[8 - r][f];
+        squares.push({
+          style: 'position:relative;background:' + (on ? (light ? '#f5f682' : '#b9ca43') : (light ? '#ebecd0' : '#739552')),
+          has: !!p, img: p ? IMG[p] : '', alt: p ? NAMES[p.toLowerCase()] + (p === p.toUpperCase() ? ' blanc' : ' noir') : '',
+          rl: f === 0 ? String(r) : '', fl: r === 1 ? String.fromCharCode(97 + f) : '',
+          lc: light ? '#739552' : '#ebecd0'
+        });
+      }
+    }
+    return { squares: squares, lines: arrows.map(function (a) { return line(a.m, a.kind, a.op); }) };
+  }
+}
+</script>
+</body>
+</html>

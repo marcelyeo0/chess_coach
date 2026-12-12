@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Navigation</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<nav aria-label="Navigation principale" style="width: 100%; background: #262421; padding: 20px 12px; box-sizing: border-box; display: flex; flex-direction: column; gap: 4px; font-family: Inter, system-ui, sans-serif; color: #ffffff">
+  <div style="display: flex; align-items: center; gap: 10px; padding: 4px 10px 20px">
+    <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="28" height="28" rx="7" fill="#81b64c"></rect><rect x="8" y="8" width="7" height="7" fill="#262421"></rect><rect x="15" y="15" width="7" height="7" fill="#262421"></rect></svg>
+    <span style="font-size: 20px; font-weight: 800; letter-spacing: -0.02em">Coach64</span>
+  </div>
+  <a href="NewGame.dc.html" style="{{s.play}}">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#81b64c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>Nouvelle partie</a>
+  <a href="Main.dc.html" style="{{s.coach}}">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c07de0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 5.6L20 11l-5.8 2.4L12 19l-2.2-5.6L4 11l5.8-2.4z"></path></svg>Partie coachée</a>
+  <a href="Test.dc.html" style="{{s.test}}">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e5a742" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="3" fill="#e5a742"></circle></svg>Mode test</a>
+  <a href="Review.dc.html" style="{{s.review}}">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5d9be0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 17 9 11 13 15 21 7"></polyline><polyline points="15 7 21 7 21 13"></polyline></svg>Revues de parties</a>
+  <a href="#" style="{{s.stats}}">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#bababa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg>Statistiques</a>
+  <a href="#" style="{{s.settings}}">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#bababa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"></path></svg>Paramètres et API</a>
+</nav>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["play","coach","test","review"],"default":"coach"},"$preview":{"width":220,"height":420}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var active = this.props.active ?? 'coach';
+    var base = 'display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:8px;font-weight:600;font-size:15px;text-decoration:none;';
+    var s = {};
+    ['play', 'coach', 'test', 'review', 'stats', 'settings'].forEach(function (k) {
+      s[k] = base + (k === active ? 'background:#3a3733;color:#ffffff' : 'color:#bababa');
+    });
+    return { s: s };
+  }
+}
+</script>
+</body>
+</html>

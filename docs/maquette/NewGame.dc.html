@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Nouvelle partie contre un bot</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#312e2b}
+a{color:#bababa}a:hover{color:#ffffff}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #312e2b; color: #ffffff; font-family: Inter, system-ui, sans-serif; display: flex; flex-wrap: wrap; align-items: stretch">
+  <div style="flex: 1 1 200px; max-width: 220px; background: #262421">
+    <dc-import name="Sidebar" active="play" hint-size="100%,420px"></dc-import>
+  </div>
+  <main style="flex: 999 1 560px; min-width: 0; padding: 28px 28px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px; max-width: 1200px">
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <h1 style="margin: 0; font-size: 30px; font-weight: 800">Nouvelle partie</h1>
+      <p style="margin: 0; font-size: 15px; color: #bababa">Choisis ton adversaire, la cadence et le mode de jeu.</p>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+
+      <!-- Bots -->
+      <section aria-label="Choix du bot" style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+        <h2 style="margin: 0; font-size: 13px; font-weight: 700; color: #bababa; text-transform: uppercase; letter-spacing: 0.06em">Adversaire</h2>
+        <sc-for list="{{bots}}" as="b" hint-placeholder-count="5">
+          <button type="button" onClick="{{b.pick}}" style="{{b.style}}">
+            <span style="width: 52px; height: 52px; border-radius: 10px; background: #ebecd0; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><img src="{{b.img}}" alt="" style="width: 44px; height: 44px"></span>
+            <span style="display: flex; flex-direction: column; gap: 3px; flex-grow: 1; text-align: left">
+              <span style="font-size: 16px; font-weight: 700; color: #ffffff">{{b.name}} <span style="color: #bababa; font-weight: 600">· {{b.elo}}</span></span>
+              <span style="font-size: 13px; color: #bababa; line-height: 1.4">{{b.desc}}</span>
+            </span>
+            <span style="font-size: 12px; font-weight: 700; color: #1b1b1b; background: {{b.lvlBg}}; padding: 4px 8px; border-radius: 6px; flex-shrink: 0">{{b.lvl}}</span>
+          </button>
+        </sc-for>
+      </section>
+
+      <!-- Options -->
+      <section aria-label="Options de partie" style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+
+        <div style="background: #262522; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+          <h2 style="margin: 0; font-size: 13px; font-weight: 700; color: #bababa; text-transform: uppercase; letter-spacing: 0.06em">Mode de jeu</h2>
+          <sc-for list="{{modes}}" as="m" hint-placeholder-count="2">
+            <button type="button" onClick="{{m.pick}}" style="{{m.style}}">
+              <span style="display: flex; justify-content: space-between; gap: 10px; align-items: center">
+                <span style="font-size: 16px; font-weight: 700; color: #ffffff">{{m.name}}</span>
+                <span style="font-size: 12px; font-weight: 700; color: #d4d2cf">{{m.cost}}</span>
+              </span>
+              <span style="font-size: 13px; color: #bababa; line-height: 1.45; text-align: left">{{m.desc}}</span>
+            </button>
+          </sc-for>
+        </div>
+
+        <div style="background: #262522; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
+            <h2 style="margin: 0; font-size: 13px; font-weight: 700; color: #bababa; text-transform: uppercase; letter-spacing: 0.06em">Chronomètre</h2>
+            <button type="button" role="switch" aria-checked="{{clockAria}}" aria-label="Activer le chronomètre" onClick="{{toggleClock}}" style="{{switchStyle}}"><span style="{{knobStyle}}"></span></button>
+          </div>
+          <sc-if value="{{clock}}" hint-placeholder-val="{{true}}">
+            <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+              <sc-for list="{{cadences}}" as="c" hint-placeholder-count="6">
+                <button type="button" onClick="{{c.pick}}" style="{{c.style}}">{{c.label}}<span style="display: block; font-size: 11px; font-weight: 600; opacity: 0.8">{{c.kind}}</span></button>
+              </sc-for>
+            </div>
+          </sc-if>
+          <sc-if value="{{noClock}}" hint-placeholder-val="{{false}}">
+            <p style="margin: 0; font-size: 14px; color: #bababa; line-height: 1.5">Sans limite de temps : le bot attend ton coup, prends le temps de réfléchir.</p>
+          </sc-if>
+        </div>
+
+        <div style="background: #262522; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+          <h2 style="margin: 0; font-size: 13px; font-weight: 700; color: #bababa; text-transform: uppercase; letter-spacing: 0.06em">Je joue avec</h2>
+          <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+            <sc-for list="{{colors}}" as="c" hint-placeholder-count="3">
+              <button type="button" onClick="{{c.pick}}" style="{{c.style}}">{{c.label}}</button>
+            </sc-for>
+          </div>
+        </div>
+
+        <a href="{{startHref}}" style="display: flex; align-items: center; justify-content: center; min-height: 60px; border-radius: 10px; background: #81b64c; color: #1b1b1b; font-size: 20px; font-weight: 800; text-decoration: none; box-shadow: 0 4px 0 #5d8a32">Lancer la partie</a>
+        <p style="margin: 0; font-size: 13px; color: #bababa; text-align: center">{{summary}}</p>
+      </section>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+var BOTS = [
+  { id: 'pion', name: 'Bot Pion', elo: 600, lvl: 'Débutant', lvlBg: '#96bc4b', img: '/_blob/54a00e65814cee6919a89efc6f8ddcfe', desc: 'Fait des erreurs simples, idéal pour tester une ouverture.' },
+  { id: 'cav', name: 'Bot Cavalier', elo: 1000, lvl: 'Novice', lvlBg: '#96bc4b', img: '/_blob/3c472459f9b4e4d683670a075e9bc090', desc: 'Aime les fourchettes et les attaques rapides.' },
+  { id: 'fou', name: 'Bot Fou', elo: 1400, lvl: 'Intermédiaire', lvlBg: '#f7c631', img: '/_blob/ddab325e74ec897382073582cc585e17', desc: 'Connaît les pièges d’ouverture classiques.' },
+  { id: 'tour', name: 'Bot Tour', elo: 1800, lvl: 'Avancé', lvlBg: '#ff9a3c', img: '/_blob/85d3031f4d46780d0b100035db4d73c2', desc: 'Solide en finale, punit les imprécisions.' },
+  { id: 'roi', name: 'Bot Roi', elo: 2400, lvl: 'Expert', lvlBg: '#ff7b6e', img: '/_blob/1d168331d25284c64ecf50300b4d5a15', desc: 'Moteur à pleine puissance, sans pitié.' }
+];
+var MODES = [
+  { id: 'coach', name: 'Partie coachée', cost: '≈ 0,01 € / coup', href: 'Main.dc.html', desc: 'Le coach IA calcule des scénarios à chaque coup et dessine les flèches sur l’échiquier.' },
+  { id: 'test', name: 'Mode test (sans coach)', cost: '≈ 0,10 € / revue', href: 'Test.dc.html', desc: 'Tu joues seul, la partie est enregistrée, puis revue coup par coup à la fin.' }
+];
+var CAD = [
+  { id: '1', label: '1 min', kind: 'Bullet' }, { id: '3', label: '3 min', kind: 'Blitz' }, { id: '5', label: '5 min', kind: 'Blitz' },
+  { id: '10', label: '10 min', kind: 'Rapide' }, { id: '15', label: '15 | 10', kind: 'Rapide' }, { id: '30', label: '30 min', kind: 'Classique' }
+];
+var COLORS = [{ id: 'w', label: 'Blancs' }, { id: 'r', label: 'Aléatoire' }, { id: 'b', label: 'Noirs' }];
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { bot: 'fou', mode: 'coach', clock: true, cad: '10', color: 'w' }; }
+  renderVals() {
+    var self = this, st = this.state;
+    var pill = function (on) {
+      return 'min-height:48px;border-radius:8px;font-size:15px;font-weight:700;border:2px solid ' + (on ? '#81b64c' : '#3a3733') + ';background:' + (on ? '#3b4a2a' : '#2c2a27') + ';color:#ffffff';
+    };
+    var bot = BOTS.filter(function (b) { return b.id === st.bot; })[0];
+    var mode = MODES.filter(function (m) { return m.id === st.mode; })[0];
+    var cad = CAD.filter(function (c) { return c.id === st.cad; })[0];
+    var col = COLORS.filter(function (c) { return c.id === st.color; })[0];
+    return {
+      bots: BOTS.map(function (b) {
+        var on = b.id === st.bot;
+        return Object.assign({}, b, {
+          style: 'display:flex;align-items:center;gap:14px;width:100%;padding:12px 14px;border-radius:12px;text-align:left;border:2px solid ' + (on ? '#81b64c' : 'transparent') + ';background:' + (on ? '#33312d' : '#262522'),
+          pick: function () { self.setState({ bot: b.id }); }
+        });
+      }),
+      modes: MODES.map(function (m) {
+        var on = m.id === st.mode;
+        return Object.assign({}, m, {
+          style: 'display:flex;flex-direction:column;gap:6px;width:100%;padding:14px;border-radius:10px;border:2px solid ' + (on ? '#81b64c' : '#3a3733') + ';background:' + (on ? '#33312d' : '#2c2a27'),
+          pick: function () { self.setState({ mode: m.id }); }
+        });
+      }),
+      cadences: CAD.map(function (c) { return Object.assign({}, c, { style: pill(c.id === st.cad), pick: function () { self.setState({ cad: c.id }); } }); }),
+      colors: COLORS.map(function (c) { return Object.assign({}, c, { style: pill(c.id === st.color), pick: function () { self.setState({ color: c.id }); } }); }),
+      clock: st.clock, noClock: !st.clock, clockAria: st.clock ? 'true' : 'false',
+      switchStyle: 'width:56px;height:32px;border-radius:999px;border:0;padding:3px;display:flex;align-items:center;justify-content:' + (st.clock ? 'flex-end' : 'flex-start') + ';background:' + (st.clock ? '#81b64c' : '#4b4847'),
+      knobStyle: 'width:26px;height:26px;border-radius:50%;background:#ffffff;display:block',
+      toggleClock: function () { self.setState({ clock: !self.state.clock }); },
+      startHref: mode.href,
+      summary: bot.name + ' (' + bot.elo + ') · ' + (st.clock ? cad.label + ' ' + cad.kind.toLowerCase() : 'sans chrono') + ' · ' + col.label.toLowerCase() + ' · ' + mode.name.toLowerCase()
+    };
+  }
+}
+</script>
+</body>
+</html>
