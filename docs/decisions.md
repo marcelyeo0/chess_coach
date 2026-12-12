@@ -29,3 +29,5 @@ Une ligne par décision prise en l'absence de consigne explicite.
 - Scénarios du coach : 6 demi-coups par ligne ; nom = ouverture ECO la plus profonde atteinte par la ligne, sinon nom de plan du LLM.
 - Clé du cache du coach : modèle + FEN + lignes du moteur (les notes restent alignées sur les coups).
 - Encadré Vigilance : le champ `risk` du scénario ouvert (ou du premier scénario).
+- « Terminer et voir la revue » enregistre la partie telle quelle : une partie non finie reste sans résultat (elle ne compte pas dans le classement).
+- Parties sauvegardées en local immédiatement, puis sur le serveur (regroupées par rafale de coups, 0,8 s).
