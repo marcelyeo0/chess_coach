@@ -1,0 +1,63 @@
+.settings {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-width: 760px;
+}
+
+.settings__section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.settings__section h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.settings__field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.settings__field input[type='text'],
+.settings__field select {
+  min-height: var(--target);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card);
+  color: var(--text);
+  font: inherit;
+  padding: 0 12px;
+}
+
+.settings__field input[type='range'] {
+  accent-color: var(--accent);
+  min-height: var(--target);
+}
+
+.settings__hint {
+  font-size: 13px;
+}
+
+.settings__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.credits {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-soft);
+}
