@@ -45,6 +45,48 @@ Sur téléphone, la barre latérale passe au-dessus et le panneau du coach sous 
 
 <p align="center"><img src="docs/screenshots/mobile-coached-game.png" alt="Partie coachée sur téléphone" width="300"></p>
 
+## Charte visuelle
+
+| Élément                                | Couleur               |
+| -------------------------------------- | --------------------- |
+| Fond de page                           | `#312e2b`             |
+| Barre latérale                         | `#262421`             |
+| Panneaux                               | `#262522`             |
+| Cartes                                 | `#2c2a27` / `#33312d` |
+| Bordures                               | `#3a3733`             |
+| Texte / secondaire                     | `#ffffff` / `#bababa` |
+| Accent (texte sombre `#1b1b1b` dessus) | `#81b64c`             |
+| Cases claires / foncées                | `#ebecd0` / `#739552` |
+| Dernier coup                           | `#f5f682` / `#b9ca43` |
+
+Police Inter. Pièces cburnett. Icônes SVG à trait faites maison, sans emoji.
+
+### Légende des flèches
+
+Flèches de 13 px, tête triangulaire, opacité 0,9 ; l'étape suivante d'un scénario est à 0,38.
+
+| Flèche                | Couleur   |
+| --------------------- | --------- |
+| Ton coup              | `#ffaa00` |
+| Réponse du bot        | `#4f9cff` |
+| Meilleur coup (revue) | `#22c3e6` |
+| Erreur                | `#ff8a1f` |
+| Gaffe                 | `#e0453a` |
+
+### Catégories de la revue
+
+| Badge | Catégorie   | Règle                                         | Couleur   |
+| ----- | ----------- | --------------------------------------------- | --------- |
+| T     | Théorique   | coup présent dans le livre ECO                | `#a88865` |
+| ★     | Meilleur    | premier choix du moteur                       | `#22c3e6` |
+| ✓     | Bon         | perte < 5 % de chances de gain                | `#96bc4b` |
+| ?!    | Imprécision | perte de 5 à 10 %                             | `#f7c631` |
+| ?     | Erreur      | perte de 10 à 20 %                            | `#ff8a1f` |
+| ??    | Gaffe       | perte ≥ 20 %                                  | `#e0453a` |
+| □     | Forcé       | seul coup légal, ou seul coup qui ne perd pas | `#8b8987` |
+
+Les seuils sont réglables dans [`src/review/thresholds.ts`](src/review/thresholds.ts). Les formules sont détaillées plus bas.
+
 ## Stack
 
 - Front : Vite, React, TypeScript (strict), CSS avec variables, police Inter.
