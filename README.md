@@ -34,6 +34,13 @@ La clé d'API reste côté serveur : le navigateur n'appelle que `/api/...`.
 | `npm test`          | Tests Vitest                                     |
 | `npm run format`    | Formate le code avec Prettier                    |
 
+## Ce qui marche déjà
+
+- **Nouvelle partie** (`/new`) : 5 bots (Pion 600, Cavalier 1000, Fou 1400, Tour 1800, Roi 2400), mode coaché ou test, chronomètre et cadence, couleur. Les derniers choix sont mémorisés.
+- **Partie** (`/play/:id`) : échiquier jouable (glisser-déposer ou clic-clic, points des coups légaux, choix de la promotion, son discret), pendules avec incrément et défaite au temps, barre d'évaluation verticale, tableau de bord (classement contre les bots, précision, ouverture ECO, cadence).
+- **Bots** : Stockfish 19 (WASM, Web Worker). Le moteur accepte `UCI_Elo` à partir de 1320 : Fou, Tour et Roi l'utilisent ; Pion et Cavalier utilisent `Skill Level`, un temps de réflexion court et un tirage parmi les N meilleurs coups. Un délai « humain » précède chaque coup. Toute la configuration est dans [`src/bots/bots.ts`](src/bots/bots.ts).
+- **Ouvertures** : dataset ECO de Lichess (CC0), compilé dans `public/data/openings.json` par `scripts/build-openings.ts`.
+
 ## Maquette
 
 La maquette validée est dans [`docs/maquette/`](docs/maquette/README-maquette.md). Les choix techniques non imposés sont notés dans [`docs/decisions.md`](docs/decisions.md).
