@@ -1,0 +1,54 @@
+.usage {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.usage__top {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.usage__numbers {
+  flex: 1 1 160px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.usage__month {
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.usage__budget {
+  font-size: 14px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.usage__game,
+.usage__note {
+  font-size: 13px;
+  color: var(--text-soft);
+}
+
+.usage__tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.usage__frequency {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.usage__frequency-label {
+  font-size: 13px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
