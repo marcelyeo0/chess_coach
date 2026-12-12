@@ -1,0 +1,65 @@
+/* Coach64 design tokens, taken from the validated mockup (docs/maquette). */
+:root {
+  /* Backgrounds */
+  --bg-page: #312e2b;
+  --bg-sidebar: #262421;
+  --bg-panel: #262522;
+  --bg-card: #2c2a27;
+  --bg-card-strong: #33312d;
+  --bg-inset: #1f1e1c;
+  --bg-control: #3a3733;
+  --bg-accent-soft: #3b4a2a;
+  --border: #3a3733;
+  --border-strong: #4b4847;
+
+  /* Text */
+  --text: #ffffff;
+  --text-muted: #bababa;
+  --text-soft: #d4d2cf;
+  --text-faint: #8b8987;
+  --text-on-accent: #1b1b1b;
+
+  /* Accent */
+  --accent: #81b64c;
+  --accent-shadow: #5d8a32;
+
+  /* Board */
+  --square-light: #ebecd0;
+  --square-dark: #739552;
+  --square-last-light: #f5f682;
+  --square-last-dark: #b9ca43;
+
+  /* Arrows */
+  --arrow-me: #ffaa00;
+  --arrow-op: #4f9cff;
+  --arrow-best: #22c3e6;
+  --arrow-err: #ff8a1f;
+  --arrow-gaf: #e0453a;
+
+  /* Review classification */
+  --cls-book: #a88865;
+  --cls-best: #22c3e6;
+  --cls-good: #96bc4b;
+  --cls-inaccuracy: #f7c631;
+  --cls-mistake: #ff8a1f;
+  --cls-blunder: #e0453a;
+  --cls-forced: #8b8987;
+
+  /* Alerts */
+  --warn-bg: #3d2e1f;
+  --warn-title: #ffc46b;
+  --warn-text: #f0e2cf;
+  --rec-bg: #4a2522;
+  --rec-text: #ffd5d1;
+  --rec-dot: #ff6b5e;
+  --scenario-op-text: #9cc6ff;
+
+  /* Shape */
+  --radius-sm: 6px;
+  --radius: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --target: 44px;
+
+  --font: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
