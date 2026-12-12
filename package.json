@@ -8,10 +8,11 @@
     "node": ">=20"
   },
   "scripts": {
+    "postinstall": "node scripts/copy-engine.mjs",
     "dev": "concurrently -k -n web,api -c green,blue \"npm:dev:web\" \"npm:dev:server\"",
-    "dev:web": "vite",
+    "dev:web": "node scripts/copy-engine.mjs && vite",
     "dev:server": "tsx watch server/index.ts",
-    "build": "tsc -b && vite build",
+    "build": "node scripts/copy-engine.mjs && tsc -b && vite build",
     "preview": "vite preview",
     "typecheck": "tsc -b --noEmit",
     "lint": "eslint . --max-warnings 0",
@@ -29,6 +30,7 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router": "^7.18.7",
+    "stockfish": "^19.0.2",
     "zod": "^4.6.7"
   },
   "devDependencies": {

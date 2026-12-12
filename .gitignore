@@ -30,3 +30,6 @@ Thumbs.db
 .vscode/
 .idea/
 *.log
+
+# Copied from node_modules by scripts/copy-engine.mjs
+public/engine/
