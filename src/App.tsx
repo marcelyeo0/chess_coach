@@ -4,6 +4,7 @@ import { AboutPage } from './pages/AboutPage';
 import { GamesPage } from './pages/GamesPage';
 import { NewGamePage } from './pages/NewGamePage';
 import { PlayPage } from './pages/PlayPage';
+import { SettingsProvider } from './settings/SettingsContext';
 import { ReviewPage } from './pages/ReviewPage';
 import { SettingsPage } from './pages/SettingsPage';
 import { StatsPage } from './pages/StatsPage';
@@ -32,8 +33,10 @@ export function AppRoutes() {
 
 export function App() {
   return (
-    <BrowserRouter>
-      <AppRoutes />
-    </BrowserRouter>
+    <SettingsProvider>
+      <BrowserRouter>
+        <AppRoutes />
+      </BrowserRouter>
+    </SettingsProvider>
   );
 }
