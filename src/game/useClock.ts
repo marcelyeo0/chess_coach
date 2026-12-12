@@ -59,20 +59,31 @@ export function useClock(cadence: Cadence | null, onFlag: (color: Color) => void
     return () => window.clearInterval(id);
   }, [state?.running, commit]);
 
+  const start = useCallback(
+    (color: Color) => {
+      if (stateRef.current) commit(startClock(stateRef.current, color, Date.now()));
+    },
+    [commit],
+  );
+  const press = useCallback(
+    (mover: Color) => {
+      if (stateRef.current) commit(pressClock(stateRef.current, mover, Date.now()));
+    },
+    [commit],
+  );
+  const stop = useCallback(() => {
+    if (stateRef.current) commit(stopClock(stateRef.current, Date.now()));
+  }, [commit]);
+  const snapshot = useCallback(() => stateRef.current, []);
+
   return {
     enabled: state !== null,
     remaining: (color) => (state ? remainingAt(state, color, now) : null),
     running: state?.running ?? null,
-    start: (color) => {
-      if (stateRef.current) commit(startClock(stateRef.current, color, Date.now()));
-    },
-    press: (mover) => {
-      if (stateRef.current) commit(pressClock(stateRef.current, mover, Date.now()));
-    },
-    stop: () => {
-      if (stateRef.current) commit(stopClock(stateRef.current, Date.now()));
-    },
-    restore: (next) => commit(next),
-    snapshot: () => stateRef.current,
+    start,
+    press,
+    stop,
+    restore: commit,
+    snapshot,
   };
 }
