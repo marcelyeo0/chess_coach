@@ -21,3 +21,4 @@ Une ligne par décision prise en l'absence de consigne explicite.
 - Classement contre les bots : Elo classique, départ 1200, K = 32, calculé à partir des parties terminées.
 - Précision en direct : mêmes formules que la revue, sur les évaluations déjà calculées.
 - Noms d'ouvertures : famille traduite en français pour les ouvertures courantes, variante laissée en anglais (dataset Lichess).
+- Dossier `shared/` : code commun au front et au serveur (réglages, schémas zod).
