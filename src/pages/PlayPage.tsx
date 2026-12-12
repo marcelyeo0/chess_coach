@@ -1,4 +1,8 @@
+import { useState } from 'react';
 import { Link, useParams } from 'react-router';
+import { CoachPanel, type CoachSelection } from '../coach/CoachPanel';
+import { scenarioPreview } from '../coach/preview';
+import { useCoach } from '../coach/useCoach';
 import { BoardColumn } from '../components/game/BoardColumn';
 import { Dashboard } from '../components/game/Dashboard';
 import { EvalBar } from '../components/game/EvalBar';
@@ -38,6 +42,29 @@ function CoachedGame({ record }: { record: GameRecord }) {
   const session = useGameSession(record, { sound: settings.sound, onChange: saveLocalGame });
   const insights = useGameInsights(session, { depth: settings.coachDepth, multipv: 3 });
   const orientation = session.playerColor === 'w' ? 'white' : 'black';
+  const { game } = session;
+  const [frequency] = useState(settings.analysisFrequency);
+  const coach = useCoach({
+    enabled: !game.status.over,
+    gameId: record.id,
+    fen: game.fen,
+    playerColor: session.playerColor,
+    playerRating: insights.dashboard.rating ?? 1200,
+    turn: game.turn,
+    analysis: insights.analysis,
+    book: insights.book,
+    opening: insights.openingName,
+    autoExplain: frequency === 'every',
+  });
+
+  // The preview belongs to one position: any move brings back the real board.
+  const [selection, setSelection] = useState<{ fen: string; value: CoachSelection } | null>(null);
+  const activeSelection = selection?.fen === game.fen ? selection.value : null;
+  const selectedLine = activeSelection ? coach.scenarios[activeSelection.scenario] : undefined;
+  const preview = selectedLine
+    ? scenarioPreview(selectedLine, activeSelection!.step, session.playerColor)
+    : null;
+  const moveNumber = Math.floor(game.history.length / 2) + 1;
 
   return (
     <div className="game-page">
@@ -48,12 +75,22 @@ function CoachedGame({ record }: { record: GameRecord }) {
           playerName={settings.playerName}
           playerRating={insights.dashboard.rating}
           evalBar={<EvalBar score={insights.evalScore} orientation={orientation} />}
+          preview={preview}
+          arrows={preview?.arrows}
         />
         <aside aria-label="Coach IA" className="game-page__side">
           <GameOverBanner
-            status={session.game.status}
+            status={game.status}
             playerColor={session.playerColor}
             reviewHref={`/review/${record.id}`}
+          />
+          <CoachPanel
+            coach={coach}
+            playerColor={session.playerColor}
+            moveNumber={moveNumber}
+            selection={activeSelection}
+            onSelect={(value) => setSelection(value ? { fen: game.fen, value } : null)}
+            gameOver={game.status.over}
           />
         </aside>
       </div>
