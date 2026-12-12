@@ -78,7 +78,8 @@ function CoachedGame({ record }: { record: GameRecord }) {
           playerName={settings.playerName}
           playerRating={insights.dashboard.rating}
           evalBar={<EvalBar score={insights.evalScore} orientation={orientation} />}
-          preview={preview}
+          // Step 0 starts from the real position: keep the board playable, with the arrows.
+          preview={activeSelection && activeSelection.step > 0 ? preview : null}
           arrows={preview?.arrows}
         />
         <aside aria-label="Coach IA" className="game-page__side">
