@@ -1,0 +1,161 @@
+.new-game {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 1200px;
+}
+
+.new-game__header {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.new-game__bots {
+  flex: 1 1 420px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.new-game__options {
+  flex: 1 1 380px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.bot-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: var(--radius-lg);
+  text-align: left;
+  border: 2px solid transparent;
+  background: var(--bg-panel);
+  color: var(--text);
+}
+
+.bot-card[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--bg-card-strong);
+}
+
+.bot-card__avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-md);
+  background: var(--square-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.bot-card__avatar img {
+  width: 44px;
+  height: 44px;
+}
+
+.bot-card__text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex-grow: 1;
+}
+
+.bot-card__name {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.bot-card__desc {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.bot-card__level {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-on-accent);
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  flex-shrink: 0;
+}
+
+.mode-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text);
+  text-align: left;
+}
+
+.mode-card[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--bg-card-strong);
+}
+
+.mode-card__top {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+}
+
+.mode-card__name {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.mode-card__cost {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-soft);
+}
+
+.mode-card__desc {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.new-game__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.new-game__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.new-game__kind {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  opacity: 0.8;
+}
+
+.new-game__noclock {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.new-game__summary {
+  font-size: 13px;
+  text-align: center;
+}
