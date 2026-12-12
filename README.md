@@ -168,7 +168,33 @@ La clé d'API reste côté serveur : le navigateur n'appelle que `/api/...`. Le 
 | `npm run check`       | Lint, types et tests d'un coup                                 |
 | `npm run format`      | Formate le code avec Prettier                                  |
 
-Le livre d'ouvertures `public/data/openings.json` est généré par `npx tsx scripts/build-openings.ts` à partir du dataset Lichess.
+Le livre d'ouvertures `public/data/openings.json` est généré par `npx tsx scripts/build-openings.ts <dossier des fichiers a.tsv … e.tsv>` à partir du dataset Lichess.
+
+## IA : ce qui est gratuit, ce qui est payant
+
+**Gratuit** : Stockfish tourne dans ton navigateur. Bots, barre d'évaluation, lignes du coach, analyse et classification de la revue ne coûtent rien.
+
+**Payant** : seules les explications en français passent par le LLM, via le serveur.
+
+- Coach : un appel par position où tu es au trait (ou seulement sur « Analyser » en mode « Sur demande »), mis en cache par FEN en mémoire et en SQLite.
+- Revue : un seul appel groupé par partie pour tes imprécisions, erreurs et gaffes plus un résumé, stocké en base.
+
+Chaque appel enregistre les tokens réels renvoyés par l'API et son coût, calculé avec [`server/pricing.ts`](server/pricing.ts) (prix vérifiés le 2026-12-12 sur la page officielle des tarifs). L'anneau et les statistiques lisent la table `llm_calls`. Les estimations utilisent ta moyenne réelle dès qu'il y a des appels, sinon une taille typique (coach : 1 500 tokens d'entrée et 900 de sortie ; revue : 3 500 et 3 000).
+
+| Modèle                       | Prix entrée / sortie (par million de tokens) | Partie coachée (30 coups + revue) | Partie test (revue seule) |
+| ---------------------------- | -------------------------------------------- | --------------------------------- | ------------------------- |
+| Claude Opus 5.5 (par défaut) | 4 $ / 20 $                                   | ≈ 0,73 €                          | ≈ 0,07 €                  |
+| Claude Sonnet 5.5            | 2 $ / 10 $                                   | ≈ 0,37 €                          | ≈ 0,03 €                  |
+| Claude Haiku 5.5             | 0,10 $ / 0,50 $                              | ≈ 0,02 €                          | ≈ 0,002 €                 |
+
+Taux de conversion 0,92 € pour 1 $ (réglable avec `USD_TO_EUR`). Avec le budget par défaut de 5 € par mois : environ 7 parties coachées sous Opus 5.5, ou plusieurs centaines sous Haiku 5.5. Le modèle se change dans Paramètres.
+
+### Formules
+
+- **Chances de gain** (point de vue du camp qui joue) : `win% = 50 + 50 × (2 / (1 + e^(−0,00368208 × cp)) − 1)`, avec `cp` l'évaluation en centipions ; un mat vaut 100 % ou 0 %. C'est la courbe logistique utilisée par Lichess. Voir [`src/analysis/winPercent.ts`](src/analysis/winPercent.ts).
+- **Perte d'un coup** : chances de gain avant le coup moins chances de gain après, pour le camp qui a joué (0 si le coup est celui du moteur).
+- **Précision d'un camp** : `103,1668 × e^(−0,04354 × perte moyenne) − 3,1669`, bornée entre 0 et 100 (perte moyenne de 5 % : 80 % ; de 10 % : 64 % ; de 20 % : 40 %). Voir [`src/review/accuracy.ts`](src/review/accuracy.ts).
+- **Classement contre les bots** : Elo classique, départ à 1 200, K = 32, chaque partie terminée comptant contre l'Elo du bot.
 
 ## Maquette
 
