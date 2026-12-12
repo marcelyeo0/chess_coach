@@ -20,6 +20,8 @@ export interface GameInsights {
   dashboard: DashboardProps;
   book: OpeningBook | null;
   fens: string[];
+  /** French opening name with ECO code, null outside the book. */
+  openingName: string | null;
 }
 
 /** Live engine evaluation, accuracy, opening name and rating for a game screen. */
@@ -45,12 +47,13 @@ export function useGameInsights(
     return map;
   }, [analysis.finals]);
 
-  const opening = useMemo(() => {
-    if (fens.length <= 1) return 'Position de départ';
-    if (!book) return '…';
-    const found = book.current(fens.slice(1));
-    return found ? `${frenchOpeningName(found.name)} (${found.eco})` : 'Hors répertoire';
+  const openingName = useMemo(() => {
+    const found = book?.current(fens.slice(1));
+    return found ? `${frenchOpeningName(found.name)} (${found.eco})` : null;
   }, [book, fens]);
+  let opening = openingName ?? 'Hors répertoire';
+  if (fens.length <= 1) opening = 'Position de départ';
+  else if (!book) opening = '…';
 
   // The rating only changes when a game ends.
   const rating = useMemo(
@@ -64,6 +67,7 @@ export function useGameInsights(
     evalScore: analysis.result?.lines[0]?.scoreWhite ?? null,
     book,
     fens,
+    openingName,
     dashboard: {
       rating: rating.rating,
       ratingDelta: rating.weekDelta,
