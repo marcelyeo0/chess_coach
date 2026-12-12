@@ -31,3 +31,7 @@ Une ligne par décision prise en l'absence de consigne explicite.
 - Encadré Vigilance : le champ `risk` du scénario ouvert (ou du premier scénario).
 - « Terminer et voir la revue » enregistre la partie telle quelle : une partie non finie reste sans résultat (elle ne compte pas dans le classement).
 - Parties sauvegardées en local immédiatement, puis sur le serveur (regroupées par rafale de coups, 0,8 s).
+- Revue : profondeur 14 par défaut, MultiPV 2 (pour détecter les coups forcés) ; l'analyse est calculée dans le navigateur puis stockée sur le serveur.
+- Revue : la navigation parcourt tes coups ; l'échiquier montre la position après ton coup, avec la flèche du coup joué et celle du meilleur coup.
+- Explications de la revue : seulement tes coups imprécis, erreurs et gaffes (60 au plus), plus un résumé ; les autres coups ont une phrase locale par catégorie.
+- Courbe d'évaluation : avantage borné à ±10 pions, comme la maquette.
