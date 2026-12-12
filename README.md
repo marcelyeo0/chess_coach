@@ -87,12 +87,48 @@ Flèches de 13 px, tête triangulaire, opacité 0,9 ; l'étape suivante d'un sc�
 
 Les seuils sont réglables dans [`src/review/thresholds.ts`](src/review/thresholds.ts). Les formules sont détaillées plus bas.
 
-## Stack
+## Architecture
 
-- Front : Vite, React, TypeScript (strict), CSS avec variables, police Inter.
-- Règles d'échecs : chess.js. Moteur : Stockfish (WASM, Web Worker).
-- Serveur : Node + TypeScript + Hono (`server/`), proxy vers l'API Anthropic et stockage SQLite.
-- Qualité : ESLint, Prettier, Vitest (et Playwright pour le bout en bout).
+```mermaid
+flowchart LR
+  subgraph Navigateur
+    UI[React<br/>écrans, échiquier, coach, revue]
+    BOT[Web Worker<br/>Stockfish WASM : bot]
+    ANA[Web Worker<br/>Stockfish WASM : analyse]
+    LS[(localStorage<br/>réglages, parties)]
+    UI <-- UCI --> BOT
+    UI <-- UCI --> ANA
+    UI <--> LS
+  end
+  subgraph Serveur Node
+    API[Hono<br/>/api/...]
+    LLM[LLMProvider<br/>implémentation Anthropic]
+    DB[(SQLite<br/>games, moves, reviews,<br/>llm_calls, settings, coach_cache)]
+    API --> LLM
+    API <--> DB
+  end
+  UI -- fetch /api --> API
+  LLM -- clé d'API côté serveur --> ANTH[API Anthropic]
+```
+
+- **Front** (`src/`) : Vite, React 19, TypeScript strict, CSS avec variables. Règles avec chess.js.
+- **Moteur** : Stockfish 19 en WebAssembly (paquet npm `stockfish`), un worker pour le bot et un pour l'analyse, pilotés en UCI par un wrapper typé (`src/engine/`). Il choisit tous les coups : le LLM ne fait qu'expliquer.
+- **Serveur** (`server/`) : Hono sur Node. Il est le seul à connaître la clé d'API. Il valide les entrées et les sorties du LLM avec zod, met en cache coach et revues, enregistre chaque appel (tokens réels, coût, date, partie) et stocke parties et revues.
+- **Types partagés** (`shared/`) : schémas zod communs au front et au serveur.
+- **SQLite** (better-sqlite3) : migrations versionnées, colonne `user_id` partout (fixée à `me`).
+- **Tests** : Vitest pour la logique (classification, précision, coûts, parseur UCI, coups, routes), Playwright pour deux parcours complets.
+
+| Dossier                     | Contenu                                                                     |
+| --------------------------- | --------------------------------------------------------------------------- |
+| `src/board`                 | Échiquier SVG/CSS, flèches, interaction, description pour lecteurs d'écran  |
+| `src/chess`                 | État de partie, liste des coups, notation française, son                    |
+| `src/engine`                | Wrapper UCI de Stockfish                                                    |
+| `src/bots`                  | Configuration des 5 bots (`bots.ts`) et choix du coup                       |
+| `src/coach`                 | Lignes MultiPV, scénarios, aperçu par étapes                                |
+| `src/review`                | Analyse, classification, précision, courbe, écran de revue                  |
+| `src/usage`                 | Anneau et carte de consommation                                             |
+| `server/llm`                | Interface `LLMProvider`, implémentation Anthropic, faux fournisseur de test |
+| `server/db`, `server/repos` | Migrations et accès SQLite                                                  |
 
 ## Installation et lancement
 
