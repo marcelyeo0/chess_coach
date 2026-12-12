@@ -14,3 +14,10 @@ Une ligne par décision prise en l'absence de consigne explicite.
 - Moteur : build « lite single-threaded » de Stockfish 19 (≈ 1,7 Mo), sans en-têtes COOP/COEP ; copié dans `public/engine/` à l'installation.
 - Stockfish 19 Lite accepte `UCI_Elo` de 1320 à 3190 (vérifié avec la commande `uci`) : les bots sous 1320 utilisent `Skill Level`.
 - Couleur des cases : a1 foncée (la maquette inversait les couleurs claires et foncées).
+- Identifiant de partie généré côté navigateur (`crypto.randomUUID`), copie locale dans localStorage, puis envoi au serveur.
+- Les pendules démarrent à l'ouverture de la partie, pour le camp au trait.
+- `/play` et `/test` sans identifiant rouvrent la dernière partie non terminée de ce mode, sinon renvoient vers `/new`.
+- Deux instances de Stockfish par partie : une pour le bot, une pour l'analyse (barre d'évaluation, coach, nulle).
+- Classement contre les bots : Elo classique, départ 1200, K = 32, calculé à partir des parties terminées.
+- Précision en direct : mêmes formules que la revue, sur les évaluations déjà calculées.
+- Noms d'ouvertures : famille traduite en français pour les ouvertures courantes, variante laissée en anglais (dataset Lichess).
