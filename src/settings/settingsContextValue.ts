@@ -1,5 +1,5 @@
 import { createContext } from 'react';
-import { DEFAULT_APP_SETTINGS, type AppSettings } from './appSettings';
+import { DEFAULT_APP_SETTINGS, type AppSettings } from '../../shared/appSettings';
 
 export interface SettingsValue {
   settings: AppSettings;

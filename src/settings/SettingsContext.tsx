@@ -1,5 +1,9 @@
 import { useCallback, useMemo, useState, type ReactNode } from 'react';
-import { DEFAULT_APP_SETTINGS, sanitizeAppSettings, type AppSettings } from './appSettings';
+import {
+  DEFAULT_APP_SETTINGS,
+  sanitizeAppSettings,
+  type AppSettings,
+} from '../../shared/appSettings';
 import { SettingsContext } from './settingsContextValue';
 
 const CACHE_KEY = 'coach64.settings';
