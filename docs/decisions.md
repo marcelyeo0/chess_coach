@@ -26,3 +26,6 @@ Une ligne par décision prise en l'absence de consigne explicite.
 - Modèle par défaut : `claude-opus-5-5`, effort `low` ; modifiable dans Paramètres (Haiku 5.5 coûte environ 40 fois moins cher).
 - Appels Anthropic via l'endpoint bêta avec le repli serveur en cas de refus (`fallbacks: "default"`) sur les modèles qui l'acceptent ; le coût est calculé avec le modèle qui a réellement répondu.
 - Estimation avant historique : tailles de prompt typiques (coach 1 500 / 900 tokens, revue 3 500 / 3 000) et 30 appels coach par partie.
+- Scénarios du coach : 6 demi-coups par ligne ; nom = ouverture ECO la plus profonde atteinte par la ligne, sinon nom de plan du LLM.
+- Clé du cache du coach : modèle + FEN + lignes du moteur (les notes restent alignées sur les coups).
+- Encadré Vigilance : le champ `risk` du scénario ouvert (ou du premier scénario).
