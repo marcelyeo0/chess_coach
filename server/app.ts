@@ -4,6 +4,7 @@ import type { ServerContext } from './context';
 import { LlmNotConfiguredError } from './llm/provider';
 import { coachRoutes } from './routes/coach';
 import { gamesRoutes } from './routes/games';
+import { reviewsRoutes } from './routes/reviews';
 import { settingsRoutes } from './routes/settings';
 import { usageRoutes } from './routes/usage';
 
@@ -22,6 +23,7 @@ export function createApp(ctx: ServerContext) {
   app.route('/', usageRoutes(ctx));
   app.route('/', coachRoutes(ctx));
   app.route('/', gamesRoutes(ctx));
+  app.route('/', reviewsRoutes(ctx));
 
   app.onError((error, c) => {
     if (error instanceof HTTPException) return error.getResponse();
