@@ -36,7 +36,7 @@ export function BoardColumn({
   }`;
 
   return (
-    <section aria-label="Échiquier" className="board-column">
+    <section aria-label="Échiquier" className="board-column" data-plies={game.history.length}>
       <PlayerBar
         avatar={<PieceAvatar piece={bot.piece} />}
         name={bot.name}
