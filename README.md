@@ -39,6 +39,7 @@ La clé d'API reste côté serveur : le navigateur n'appelle que `/api/...`.
 - **Nouvelle partie** (`/new`) : 5 bots (Pion 600, Cavalier 1000, Fou 1400, Tour 1800, Roi 2400), mode coaché ou test, chronomètre et cadence, couleur. Les derniers choix sont mémorisés.
 - **Partie** (`/play/:id`) : échiquier jouable (glisser-déposer ou clic-clic, points des coups légaux, choix de la promotion, son discret), pendules avec incrément et défaite au temps, barre d'évaluation verticale, tableau de bord (classement contre les bots, précision, ouverture ECO, cadence).
 - **Bots** : Stockfish 19 (WASM, Web Worker). Le moteur accepte `UCI_Elo` à partir de 1320 : Fou, Tour et Roi l'utilisent ; Pion et Cavalier utilisent `Skill Level`, un temps de réflexion court et un tirage parmi les N meilleurs coups. Un délai « humain » précède chaque coup. Toute la configuration est dans [`src/bots/bots.ts`](src/bots/bots.ts).
+- **Serveur** (`server/`) : Hono + SQLite (better-sqlite3, migrations versionnées, colonne `user_id`). Chaque appel au LLM est enregistré avec ses tokens réels et son coût (`server/pricing.ts`, prix vérifiés le 2026-12-12). Endpoints `/api/usage`, `/api/estimates`, `/api/settings`, `/api/models`.
 - **Ouvertures** : dataset ECO de Lichess (CC0), compilé dans `public/data/openings.json` par `scripts/build-openings.ts`.
 
 ## Maquette
