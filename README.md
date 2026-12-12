@@ -135,23 +135,40 @@ flowchart LR
 Prérequis : Node 20 ou plus récent.
 
 ```bash
-npm i
+npm i                  # copie aussi le moteur Stockfish dans public/engine
 cp .env.example .env   # puis renseigner ANTHROPIC_API_KEY
 npm run dev            # front sur http://localhost:5173, serveur sur http://localhost:8787
 ```
 
-La clé d'API reste côté serveur : le navigateur n'appelle que `/api/...`.
+Sans clé, tout marche sauf les explications : le coach affiche les lignes du moteur et la revue des phrases locales par catégorie.
+
+| Variable (`.env`)    | Rôle                                           | Par défaut          |
+| -------------------- | ---------------------------------------------- | ------------------- |
+| `ANTHROPIC_API_KEY`  | Clé d'API, lue seulement par le serveur        | vide                |
+| `LLM_MODEL`          | Modèle par défaut (modifiable dans Paramètres) | `claude-opus-5-5`   |
+| `PORT`               | Port du serveur                                | `8787`              |
+| `DATABASE_PATH`      | Fichier SQLite                                 | `./data/coach64.db` |
+| `APP_USER_ID`        | Utilisateur unique de la version perso         | `me`                |
+| `MONTHLY_BUDGET_EUR` | Budget mensuel initial                         | `5`                 |
+| `USD_TO_EUR`         | Taux de conversion des prix                    | `0.92`              |
+
+La clé d'API reste côté serveur : le navigateur n'appelle que `/api/...`. Le fichier `.env` est ignoré par git.
 
 ## Scripts
 
-| Commande            | Rôle                                             |
-| ------------------- | ------------------------------------------------ |
-| `npm run dev`       | Lance le front (Vite) et le serveur ensemble     |
-| `npm run build`     | Vérifie les types et construit le front          |
-| `npm run lint`      | ESLint, zéro avertissement toléré                |
-| `npm run typecheck` | Vérification TypeScript (front, config, serveur) |
-| `npm test`          | Tests Vitest                                     |
-| `npm run format`    | Formate le code avec Prettier                    |
+| Commande              | Rôle                                                           |
+| --------------------- | -------------------------------------------------------------- |
+| `npm run dev`         | Lance le front (Vite) et le serveur ensemble                   |
+| `npm run build`       | Vérifie les types et construit le front                        |
+| `npm run lint`        | ESLint, zéro avertissement toléré                              |
+| `npm run typecheck`   | Vérification TypeScript (front, config, serveur, e2e)          |
+| `npm test`            | Tests Vitest                                                   |
+| `npm run e2e`         | Tests Playwright (serveur et base temporaires, sans clé d'API) |
+| `npm run screenshots` | Régénère les captures de `docs/screenshots/`                   |
+| `npm run check`       | Lint, types et tests d'un coup                                 |
+| `npm run format`      | Formate le code avec Prettier                                  |
+
+Le livre d'ouvertures `public/data/openings.json` est généré par `npx tsx scripts/build-openings.ts` à partir du dataset Lichess.
 
 ## Maquette
 
