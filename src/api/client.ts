@@ -1,6 +1,12 @@
 import type { AppSettings } from '../../shared/appSettings';
 import type { CoachRequest, CoachResponse } from '../../shared/coach';
 import type { GameRecordDto } from '../../shared/game';
+import type {
+  ExplainRequest,
+  ReviewAnalysis,
+  ReviewExplanations,
+  ReviewResponse,
+} from '../../shared/review';
 
 export class ApiError extends Error {
   constructor(
@@ -74,5 +80,21 @@ export const api = {
     request<GameRecordDto>(`/games/${encodeURIComponent(game.id)}`, {
       method: 'PUT',
       body: JSON.stringify(game),
+    }),
+  review: (gameId: string) => request<ReviewResponse>(`/reviews/${encodeURIComponent(gameId)}`),
+  saveAnalysis: (gameId: string, analysis: ReviewAnalysis) =>
+    request<{ ok: true }>(`/reviews/${encodeURIComponent(gameId)}/analysis`, {
+      method: 'PUT',
+      body: JSON.stringify(analysis),
+    }),
+  explainReview: (gameId: string, body: ExplainRequest) =>
+    request<{
+      explanations: ReviewExplanations | null;
+      cached: boolean;
+      costEur: number;
+      totalCostEur: number;
+    }>(`/reviews/${encodeURIComponent(gameId)}/explain`, {
+      method: 'POST',
+      body: JSON.stringify(body),
     }),
 };
