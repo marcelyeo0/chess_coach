@@ -13,6 +13,8 @@ import { useGameRecord } from '../game/useGameRecord';
 import { useGameInsights } from '../game/useGameInsights';
 import { useGameSession } from '../game/useGameSession';
 import { useSettings } from '../settings/useSettings';
+import { UsageCard } from '../usage/UsageCard';
+import { useUsage } from '../usage/useUsage';
 import { ResumeGame } from './ResumeGame';
 import './GamePage.css';
 
@@ -43,7 +45,7 @@ function CoachedGame({ record }: { record: GameRecord }) {
   const insights = useGameInsights(session, { depth: settings.coachDepth, multipv: 3 });
   const orientation = session.playerColor === 'w' ? 'white' : 'black';
   const { game } = session;
-  const [frequency] = useState(settings.analysisFrequency);
+  const [frequency, setFrequency] = useState(settings.analysisFrequency);
   const coach = useCoach({
     enabled: !game.status.over,
     gameId: record.id,
@@ -65,6 +67,7 @@ function CoachedGame({ record }: { record: GameRecord }) {
     ? scenarioPreview(selectedLine, activeSelection!.step, session.playerColor)
     : null;
   const moveNumber = Math.floor(game.history.length / 2) + 1;
+  const usage = useUsage(record.id, coach.callCount);
 
   return (
     <div className="game-page">
@@ -91,6 +94,12 @@ function CoachedGame({ record }: { record: GameRecord }) {
             selection={activeSelection}
             onSelect={(value) => setSelection(value ? { fen: game.fen, value } : null)}
             gameOver={game.status.over}
+          />
+          <UsageCard
+            usage={usage.data}
+            error={usage.error}
+            frequency={frequency}
+            onFrequency={setFrequency}
           />
         </aside>
       </div>
