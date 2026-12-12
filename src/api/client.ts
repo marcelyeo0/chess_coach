@@ -1,5 +1,6 @@
 import type { AppSettings } from '../../shared/appSettings';
 import type { CoachRequest, CoachResponse } from '../../shared/coach';
+import type { GameRecordDto } from '../../shared/game';
 
 export class ApiError extends Error {
   constructor(
@@ -67,4 +68,11 @@ export const api = {
   saveSettings: (patch: Partial<AppSettings>) =>
     request<AppSettings>('/settings', { method: 'PUT', body: JSON.stringify(patch) }),
   models: () => request<ModelsResponse>('/models'),
+  games: () => request<GameRecordDto[]>('/games'),
+  game: (id: string) => request<GameRecordDto>(`/games/${encodeURIComponent(id)}`),
+  saveGame: (game: GameRecordDto) =>
+    request<GameRecordDto>(`/games/${encodeURIComponent(game.id)}`, {
+      method: 'PUT',
+      body: JSON.stringify(game),
+    }),
 };
