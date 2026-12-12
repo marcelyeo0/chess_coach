@@ -1,0 +1,89 @@
+.board {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  container-type: inline-size;
+  border-radius: 4px;
+  overflow: hidden;
+  user-select: none;
+  touch-action: none;
+}
+
+.board__grid {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  grid-template-rows: repeat(8, minmax(0, 1fr));
+}
+
+.board__square {
+  position: relative;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.board__square--light {
+  background: var(--square-light);
+  color: var(--square-dark);
+}
+
+.board__square--dark {
+  background: var(--square-dark);
+  color: var(--square-light);
+}
+
+.board__square--light.board__square--last {
+  background: var(--square-last-light);
+}
+
+.board__square--dark.board__square--last {
+  background: var(--square-last-dark);
+}
+
+.board__square--check {
+  background-image: radial-gradient(
+    circle,
+    rgba(224, 69, 58, 0.95) 0%,
+    rgba(224, 69, 58, 0.55) 45%,
+    transparent 75%
+  );
+}
+
+.board__coord {
+  position: absolute;
+  font-size: 2.3cqw;
+  font-weight: 700;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.board__coord--rank {
+  top: 3%;
+  left: 5%;
+}
+
+.board__coord--file {
+  bottom: 3%;
+  right: 6%;
+}
+
+.board__piece {
+  position: absolute;
+  inset: 4%;
+  width: 92%;
+  height: 92%;
+  pointer-events: none;
+}
+
+.board__arrows {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
