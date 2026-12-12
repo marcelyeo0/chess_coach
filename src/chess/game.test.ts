@@ -100,3 +100,17 @@ describe('helpers', () => {
     ]);
   });
 });
+
+describe('gameFens', () => {
+  it('lists the start position then the position after each move', async () => {
+    const { gameFens } = await import('./game');
+    const chess = new Chess();
+    chess.move('e4');
+    chess.move('e5');
+    const fens = gameFens(chess.history({ verbose: true }), chess.fen());
+    expect(fens).toHaveLength(3);
+    expect(fens[0]).toBe(START_FEN);
+    expect(fens[2]).toBe(chess.fen());
+    expect(gameFens([], START_FEN)).toEqual([START_FEN]);
+  });
+});

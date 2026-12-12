@@ -144,3 +144,13 @@ export function moveRows(sans: readonly string[], startsWithBlack = false): Move
 export function isSquareName(value: string): value is Square {
   return /^[a-h][1-8]$/.test(value);
 }
+
+/** Positions of a game: before the first move, then after each move. */
+export function gameFens(
+  history: ReadonlyArray<Pick<Move, 'before' | 'after'>>,
+  currentFen: string,
+): string[] {
+  const first = history[0];
+  if (!first) return [currentFen];
+  return [first.before, ...history.map((m) => m.after)];
+}
