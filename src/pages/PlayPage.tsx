@@ -1,9 +1,12 @@
 import { Link, useParams } from 'react-router';
 import { BoardColumn } from '../components/game/BoardColumn';
+import { Dashboard } from '../components/game/Dashboard';
+import { EvalBar } from '../components/game/EvalBar';
 import { GameOverBanner } from '../components/game/GameOverBanner';
 import { saveLocalGame } from '../game/localGames';
 import type { GameRecord } from '../game/record';
 import { useGameRecord } from '../game/useGameRecord';
+import { useGameInsights } from '../game/useGameInsights';
 import { useGameSession } from '../game/useGameSession';
 import { useSettings } from '../settings/useSettings';
 import { ResumeGame } from './ResumeGame';
@@ -33,11 +36,19 @@ export function MissingGame() {
 function CoachedGame({ record }: { record: GameRecord }) {
   const { settings } = useSettings();
   const session = useGameSession(record, { sound: settings.sound, onChange: saveLocalGame });
+  const insights = useGameInsights(session, { depth: settings.coachDepth, multipv: 3 });
+  const orientation = session.playerColor === 'w' ? 'white' : 'black';
 
   return (
     <div className="game-page">
+      <Dashboard {...insights.dashboard} />
       <div className="game-page__body">
-        <BoardColumn session={session} playerName={settings.playerName} />
+        <BoardColumn
+          session={session}
+          playerName={settings.playerName}
+          playerRating={insights.dashboard.rating}
+          evalBar={<EvalBar score={insights.evalScore} orientation={orientation} />}
+        />
         <aside aria-label="Coach IA" className="game-page__side">
           <GameOverBanner
             status={session.game.status}
