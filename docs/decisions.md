@@ -22,3 +22,7 @@ Une ligne par décision prise en l'absence de consigne explicite.
 - Précision en direct : mêmes formules que la revue, sur les évaluations déjà calculées.
 - Noms d'ouvertures : famille traduite en français pour les ouvertures courantes, variante laissée en anglais (dataset Lichess).
 - Dossier `shared/` : code commun au front et au serveur (réglages, schémas zod).
+- Le mois de la carte de consommation commence le 1er à 00:00 UTC.
+- Modèle par défaut : `claude-opus-5-5`, effort `low` ; modifiable dans Paramètres (Haiku 5.5 coûte environ 40 fois moins cher).
+- Appels Anthropic via l'endpoint bêta avec le repli serveur en cas de refus (`fallbacks: "default"`) sur les modèles qui l'acceptent ; le coût est calculé avec le modèle qui a réellement répondu.
+- Estimation avant historique : tailles de prompt typiques (coach 1 500 / 900 tokens, revue 3 500 / 3 000) et 30 appels coach par partie.
