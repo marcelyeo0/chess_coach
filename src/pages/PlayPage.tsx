@@ -7,7 +7,7 @@ import { BoardColumn } from '../components/game/BoardColumn';
 import { Dashboard } from '../components/game/Dashboard';
 import { EvalBar } from '../components/game/EvalBar';
 import { GameOverBanner } from '../components/game/GameOverBanner';
-import { saveLocalGame } from '../game/localGames';
+import { loadGame, saveGame } from '../game/persistence';
 import type { GameRecord } from '../game/record';
 import { useGameRecord } from '../game/useGameRecord';
 import { useGameInsights } from '../game/useGameInsights';
@@ -20,7 +20,7 @@ import './GamePage.css';
 
 export function PlayPage() {
   const { id } = useParams();
-  const state = useGameRecord(id);
+  const state = useGameRecord(id, loadGame);
   if (!id) return <ResumeGame mode="coach" />;
   if (state.status === 'loading') return <p className="muted">Chargement de la partie…</p>;
   if (state.status === 'missing') return <MissingGame />;
@@ -41,7 +41,7 @@ export function MissingGame() {
 
 function CoachedGame({ record }: { record: GameRecord }) {
   const { settings } = useSettings();
-  const session = useGameSession(record, { sound: settings.sound, onChange: saveLocalGame });
+  const session = useGameSession(record, { sound: settings.sound, onChange: saveGame });
   const insights = useGameInsights(session, { depth: settings.coachDepth, multipv: 3 });
   const orientation = session.playerColor === 'w' ? 'white' : 'black';
   const { game } = session;

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { api } from '../api/client';
 import { formatEur } from '../api/format';
+import { saveGame } from '../game/persistence';
 import type { GameMode } from '../game/settings';
 import { NewGamePage } from './NewGamePage';
 
@@ -25,5 +26,7 @@ export function NewGameRoute() {
       cancelled = true;
     };
   }, []);
-  return <NewGamePage costs={costs} />;
+  return (
+    <NewGamePage costs={costs} onCreate={(record) => void saveGame(record, { immediate: true })} />
+  );
 }
