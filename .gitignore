@@ -12,7 +12,7 @@ coverage/
 !.env.example
 
 # Local data
-data/
+/data/
 *.db
 *.db-journal
 *.db-wal
