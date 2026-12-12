@@ -35,3 +35,8 @@ Une ligne par décision prise en l'absence de consigne explicite.
 - Revue : la navigation parcourt tes coups ; l'échiquier montre la position après ton coup, avec la flèche du coup joué et celle du meilleur coup.
 - Explications de la revue : seulement tes coups imprécis, erreurs et gaffes (60 au plus), plus un résumé ; les autres coups ont une phrase locale par catégorie.
 - Courbe d'évaluation : avantage borné à ±10 pions, comme la maquette.
+- Historique (`/games`) : fusion des parties du serveur et du navigateur, la plus récente en premier ; « Reprendre » pour une partie en cours.
+- Statistiques : calculées dans le navigateur à partir de la liste des parties ; seule la dépense du mois vient du serveur.
+- Coach : l'étape 1 d'un scénario part de la vraie position, l'échiquier reste jouable avec les flèches ; l'aperçu (non jouable) commence à l'étape 2.
+- E2E : Playwright lance son propre serveur (port 8799) avec une base temporaire et sans clé d'API, donc aucun appel payant ; captures via `npm run screenshots`.
+- Courbe d'évaluation : cliquable à la souris ; au clavier, la navigation passe par ←/→ et la liste des coups.
