@@ -54,3 +54,41 @@ describe('Board', () => {
     );
   });
 });
+
+describe('Board interaction', () => {
+  const dests = new Map([
+    ['e2', ['e3', 'e4']],
+    ['g1', ['f3', 'h3']],
+  ]);
+
+  it('exposes squares as buttons and moves with the keyboard (click-click)', async () => {
+    const { fireEvent } = await import('@testing-library/react');
+    const moves: string[] = [];
+    render(<Board fen={START} dests={dests} onMove={(f, t) => moves.push(f + t)} />);
+    fireEvent.click(screen.getByRole('button', { name: 'e2, pion blanc' }), { detail: 0 });
+    expect(
+      screen.getByRole('button', { name: 'e4, case vide, destination possible' }),
+    ).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'e4, case vide, destination possible' }), {
+      detail: 0,
+    });
+    expect(moves).toEqual(['e2e4']);
+  });
+
+  it('asks which piece to promote to', async () => {
+    const { fireEvent } = await import('@testing-library/react');
+    const moves: string[] = [];
+    render(
+      <Board
+        fen="8/4P3/8/8/8/8/8/4K2k w - - 0 1"
+        dests={new Map([['e7', ['e8']]])}
+        onMove={(f, t, p) => moves.push(`${f}${t}${p ?? ''}`)}
+      />,
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'e7, pion blanc' }), { detail: 0 });
+    fireEvent.click(screen.getByRole('button', { name: /^e8/ }), { detail: 0 });
+    expect(screen.getByRole('dialog', { name: 'Choix de la promotion' })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Cavalier' }));
+    expect(moves).toEqual(['e7e8n']);
+  });
+});
