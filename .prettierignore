@@ -8,3 +8,4 @@ public/pieces
 package-lock.json
 docs/PROMPT_CLAUDE_CODE.md
 public/engine
+public/data
