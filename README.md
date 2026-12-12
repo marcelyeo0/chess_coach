@@ -2,7 +2,48 @@
 
 Application web d'échecs personnelle : des parties contre des bots (Stockfish en local), un coach IA qui propose des scénarios d'ouverture et d'attaque/défense dessinés en flèches sur l'échiquier, un mode test sans coach suivi d'une revue coup par coup, et un suivi de la consommation de l'API.
 
-> Projet en cours de construction. Ce README est complété à chaque étape.
+Le moteur d'échecs tourne en local dans le navigateur, il est gratuit. Seules les explications en français passent par un modèle de langage, via un petit serveur qui garde la clé d'API et compte chaque centime dépensé.
+
+![Partie coachée : scénario affiché en flèches](docs/screenshots/coached-game.png)
+
+## Écrans
+
+### Nouvelle partie (`/new`)
+
+Choix du bot parmi 5 niveaux (Pion 600, Cavalier 1000, Fou 1400, Tour 1800, Roi 2400), chacun avec sa pièce en avatar, une description et un badge de niveau. Choix du mode (« Partie coachée » ou « Mode test (sans coach) ») avec le coût estimé, du chronomètre (1 min, 3 min, 5 min, 10 min, 15 | 10, 30 min ou sans limite de temps) et de la couleur (Blancs, Aléatoire, Noirs). Les derniers choix sont mémorisés.
+
+![Nouvelle partie](docs/screenshots/new-game.png)
+
+### Partie coachée (`/play/:id`)
+
+- Échiquier jouable : glisser-déposer ou clic-clic, coups légaux en points, choix de la promotion, son discret.
+- Pendules avec incrément et défaite au temps, si le chrono est activé.
+- Barre d'évaluation verticale et tableau de bord : classement contre les bots, précision de la partie, ouverture ECO, cadence.
+- Panneau **Coach IA** : à ton tour, Stockfish calcule 3 lignes (MultiPV 3) de 6 demi-coups. Chaque ligne devient un scénario (nom ECO si la ligne est théorique, sinon un nom de plan donné par le LLM, évaluation, étiquette). Un clic l'ouvre : flèches de l'étape et flèche pâle de l'étape suivante, puces de coups, Précédent / Suivant / Position réelle. L'aperçu ne touche pas à la partie et disparaît dès que tu joues. Chaque coup a une explication en français, et l'encadré Vigilance signale les menaces adverses.
+- Carte **Consommation API** : anneau du budget mensuel, montant du mois, coût de la partie, appels et tokens (vraies données du serveur), fréquence d'analyse « À chaque coup » ou « Sur demande ».
+
+### Mode test (`/test/:id`)
+
+Même échiquier, sans flèches ni appel au LLM : badge « Enregistrement », encadré « Coach désactivé », liste des coups, durée, coût IA 0 €. « Proposer nulle » (le bot accepte si l'évaluation reste entre −0,3 et +0,3 après 40 demi-coups), « Abandonner », puis « Terminer et voir la revue ».
+
+![Mode test](docs/screenshots/test-mode.png)
+
+### Revue de partie (`/review/:id`)
+
+Disponible pour toutes les parties. Stockfish analyse chaque position dans le Web Worker (barre de progression), classe chaque coup et calcule la précision de chaque camp. La courbe d'évaluation montre le coup courant ; un clic sur la courbe va au coup. La carte du coup courant donne la catégorie, le meilleur coup, l'explication et la réponse du bot ; sur l'échiquier, la flèche du coup joué et celle du meilleur coup. Navigation : Précédent / Suivant, flèches ←/→ du clavier et liste de tes coups. Un seul appel LLM groupé explique tes imprécisions, erreurs et gaffes et résume la partie ; analyse et explications sont stockées, rouvrir une revue ne coûte rien.
+
+![Revue de partie](docs/screenshots/review.png)
+
+### Et aussi
+
+- **Revues de parties** (`/games`) : historique avec résultat, bot, mode, lien vers la revue (et « Reprendre » pour une partie en cours).
+- **Statistiques** (`/stats`) : évolution du classement, résultats par bot, dépense API du mois.
+- **Paramètres et API** (`/settings`) : budget mensuel, modèle du LLM, fréquence d'analyse par défaut, profondeurs du moteur, nom, son, crédits.
+- **À propos** (`/about`) : présentation et crédits.
+
+Sur téléphone, la barre latérale passe au-dessus et le panneau du coach sous l'échiquier.
+
+<p align="center"><img src="docs/screenshots/mobile-coached-game.png" alt="Partie coachée sur téléphone" width="300"></p>
 
 ## Stack
 
@@ -33,17 +74,6 @@ La clé d'API reste côté serveur : le navigateur n'appelle que `/api/...`.
 | `npm run typecheck` | Vérification TypeScript (front, config, serveur) |
 | `npm test`          | Tests Vitest                                     |
 | `npm run format`    | Formate le code avec Prettier                    |
-
-## Ce qui marche déjà
-
-- **Nouvelle partie** (`/new`) : 5 bots (Pion 600, Cavalier 1000, Fou 1400, Tour 1800, Roi 2400), mode coaché ou test, chronomètre et cadence, couleur. Les derniers choix sont mémorisés.
-- **Partie** (`/play/:id`) : échiquier jouable (glisser-déposer ou clic-clic, points des coups légaux, choix de la promotion, son discret), pendules avec incrément et défaite au temps, barre d'évaluation verticale, tableau de bord (classement contre les bots, précision, ouverture ECO, cadence).
-- **Coach IA** : à ton tour, Stockfish calcule 3 lignes (MultiPV 3) de 6 demi-coups. Le serveur demande au LLM un JSON validé par zod (`scenarios[{name, tag, steps[{san, note}], risk}]`), réessaie une fois si la sortie est invalide, puis affiche les lignes sans explications. Le LLM n'invente aucun coup : les coups affichés sont toujours ceux du moteur. Cache en mémoire et en SQLite. Clic sur un scénario : flèches de l'étape (opacité 0,9) et de l'étape suivante (0,38), puces de coups, Précédent / Suivant / Position réelle ; l'aperçu ne touche pas à la partie et disparaît dès que tu joues.
-- **Mode test** (`/test/:id`) : même échiquier, sans flèches ni appel au LLM. Liste des coups, durée, coût IA 0 €, « Proposer nulle » (acceptée si l'évaluation reste entre −0,3 et +0,3 après 40 demi-coups), « Abandonner », « Terminer et voir la revue ». Les parties sont enregistrées en local puis dans SQLite.
-- **Revue** (`/review/:id`) : Stockfish analyse chaque position dans le Web Worker (barre de progression), classe chaque coup, calcule la précision de chaque camp, trace la courbe d'évaluation (clic pour aller au coup). Navigation Précédent / Suivant, flèches ←/→ et liste de tes coups. Un seul appel LLM groupé explique tes imprécisions, erreurs et gaffes et résume la partie ; analyse et explications sont stockées : rouvrir une revue ne coûte rien.
-- **Bots** : Stockfish 19 (WASM, Web Worker). Le moteur accepte `UCI_Elo` à partir de 1320 : Fou, Tour et Roi l'utilisent ; Pion et Cavalier utilisent `Skill Level`, un temps de réflexion court et un tirage parmi les N meilleurs coups. Un délai « humain » précède chaque coup. Toute la configuration est dans [`src/bots/bots.ts`](src/bots/bots.ts).
-- **Serveur** (`server/`) : Hono + SQLite (better-sqlite3, migrations versionnées, colonne `user_id`). Chaque appel au LLM est enregistré avec ses tokens réels et son coût (`server/pricing.ts`, prix vérifiés le 2026-12-12). Endpoints `/api/usage`, `/api/estimates`, `/api/settings`, `/api/models`.
-- **Ouvertures** : dataset ECO de Lichess (CC0), compilé dans `public/data/openings.json` par `scripts/build-openings.ts`.
 
 ## Maquette
 
