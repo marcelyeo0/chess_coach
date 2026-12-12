@@ -1,11 +1,29 @@
 // @vitest-environment jsdom
 import { render, screen } from '@testing-library/react';
+import { MemoryRouter } from 'react-router';
 import { describe, expect, it } from 'vitest';
-import { App } from './App';
+import { AppRoutes } from './App';
 
-describe('App', () => {
-  it('shows the app name', () => {
-    render(<App />);
-    expect(screen.getByRole('heading', { name: 'Coach64' })).toBeInTheDocument();
+function renderAt(path: string) {
+  render(
+    <MemoryRouter initialEntries={[path]}>
+      <AppRoutes />
+    </MemoryRouter>,
+  );
+}
+
+describe('AppRoutes', () => {
+  it('redirects the root to the new game screen', () => {
+    renderAt('/');
+    expect(screen.getByRole('heading', { level: 1, name: 'Nouvelle partie' })).toBeInTheDocument();
+  });
+
+  it.each([
+    ['/settings', 'Paramètres et API'],
+    ['/games', 'Revues de parties'],
+    ['/stats', 'Statistiques'],
+  ])('renders %s', (path, title) => {
+    renderAt(path);
+    expect(screen.getByRole('heading', { level: 1, name: title })).toBeInTheDocument();
   });
 });
