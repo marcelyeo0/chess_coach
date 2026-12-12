@@ -196,6 +196,15 @@ Taux de conversion 0,92 € pour 1 $ (réglable avec `USD_TO_EUR`). Avec le budg
 - **Précision d'un camp** : `103,1668 × e^(−0,04354 × perte moyenne) − 3,1669`, bornée entre 0 et 100 (perte moyenne de 5 % : 80 % ; de 10 % : 64 % ; de 20 % : 40 %). Voir [`src/review/accuracy.ts`](src/review/accuracy.ts).
 - **Classement contre les bots** : Elo classique, départ à 1 200, K = 32, chaque partie terminée comptant contre l'Elo du bot.
 
+## Crédits et licences
+
+- **Pièces cburnett** : Colin M.L. Burnett, sous triple licence GPL, BSD et CC BY-SA. Fichiers dans `public/pieces/`.
+- **Stockfish** : moteur d'échecs libre sous GPLv3, build WebAssembly du paquet npm `stockfish`. Il est copié dans `public/engine/` à l'installation, pas versionné.
+- **Ouvertures ECO** : [lichess-org/chess-openings](https://github.com/lichess-org/chess-openings), domaine public (CC0).
+- **chess.js** (BSD-2), **React**, **Vite**, **Hono**, **better-sqlite3**, **zod** (MIT), police **Inter** (SIL Open Font License).
+
+Ces crédits sont aussi dans les écrans « Paramètres et API » et « À propos ». Coach64 n'utilise aucun nom, logo, jeu de pièces ni icône d'un site d'échecs commercial.
+
 ## Maquette
 
 La maquette validée est dans [`docs/maquette/`](docs/maquette/README-maquette.md). Les choix techniques non imposés sont notés dans [`docs/decisions.md`](docs/decisions.md).
