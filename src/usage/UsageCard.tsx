@@ -54,7 +54,7 @@ export function UsageCard({ usage, error, frequency, onFrequency }: UsageCardPro
         <span id="usage-frequency" className="usage__frequency-label">
           Fréquence d’analyse IA
         </span>
-        <div className="two-columns">
+        <div className="button-pair">
           <button
             type="button"
             className="choice"
