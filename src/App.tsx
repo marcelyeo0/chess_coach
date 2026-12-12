@@ -2,7 +2,7 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router';
 import { Layout } from './components/layout/Layout';
 import { AboutPage } from './pages/AboutPage';
 import { GamesPage } from './pages/GamesPage';
-import { NewGamePage } from './pages/NewGamePage';
+import { NewGameRoute } from './pages/NewGameRoute';
 import { PlayPage } from './pages/PlayPage';
 import { SettingsProvider } from './settings/SettingsContext';
 import { ReviewPage } from './pages/ReviewPage';
@@ -15,7 +15,7 @@ export function AppRoutes() {
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<Navigate to="/new" replace />} />
-        <Route path="new" element={<NewGamePage />} />
+        <Route path="new" element={<NewGameRoute />} />
         <Route path="play" element={<PlayPage />} />
         <Route path="play/:id" element={<PlayPage />} />
         <Route path="test" element={<TestPage />} />
