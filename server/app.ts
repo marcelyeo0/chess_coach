@@ -3,6 +3,7 @@ import { HTTPException } from 'hono/http-exception';
 import type { ServerContext } from './context';
 import { LlmNotConfiguredError } from './llm/provider';
 import { coachRoutes } from './routes/coach';
+import { gamesRoutes } from './routes/games';
 import { settingsRoutes } from './routes/settings';
 import { usageRoutes } from './routes/usage';
 
@@ -20,6 +21,7 @@ export function createApp(ctx: ServerContext) {
   app.route('/', settingsRoutes(ctx));
   app.route('/', usageRoutes(ctx));
   app.route('/', coachRoutes(ctx));
+  app.route('/', gamesRoutes(ctx));
 
   app.onError((error, c) => {
     if (error instanceof HTTPException) return error.getResponse();
