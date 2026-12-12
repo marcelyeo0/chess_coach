@@ -4,7 +4,16 @@ import { AboutPage } from './pages/AboutPage';
 import { GamesPage } from './pages/GamesPage';
 import { NewGameRoute } from './pages/NewGameRoute';
 import { PlayPage } from './pages/PlayPage';
+import { api } from './api/client';
+import { ServerSettingsSync } from './settings/ServerSettingsSync';
 import { SettingsProvider } from './settings/SettingsContext';
+import type { AppSettings } from '../shared/appSettings';
+
+function saveOnServer(settings: AppSettings) {
+  api.saveSettings(settings).catch(() => {
+    // Kept locally; sent again with the next change.
+  });
+}
 import { ReviewPage } from './pages/ReviewPage';
 import { SettingsPage } from './pages/SettingsPage';
 import { StatsPage } from './pages/StatsPage';
@@ -33,7 +42,8 @@ export function AppRoutes() {
 
 export function App() {
   return (
-    <SettingsProvider>
+    <SettingsProvider onChange={saveOnServer}>
+      <ServerSettingsSync />
       <BrowserRouter>
         <AppRoutes />
       </BrowserRouter>
