@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { CoachExplanation } from '../../shared/coach';
 import { api, ApiError } from '../api/client';
 import type { LiveAnalysis } from '../analysis/useLiveAnalysis';
@@ -35,7 +35,7 @@ interface Explained {
   fen: string;
   explanations: CoachExplanation[] | null;
   message: string | null;
-  status: 'loading' | 'ready' | 'failed';
+  status: 'ready' | 'failed';
 }
 
 export function mergeScenarios(
@@ -90,32 +90,43 @@ export function useCoach({
     [analysis.done, analysis.result, book, fen, myTurn],
   );
   const [explained, setExplained] = useState<Explained | null>(null);
+  const [loadingFen, setLoadingFen] = useState<string | null>(null);
   const [callCount, setCallCount] = useState(0);
   const [requested, setRequested] = useState<string | null>(null);
 
   const current = explained?.fen === fen ? explained : null;
-  const shouldAsk = lines.length > 0 && !current && (autoExplain || requested === fen);
+  // Position to explain now; the request below only restarts when it changes.
+  const askFen = lines.length > 0 && !current && (autoExplain || requested === fen) ? fen : null;
+
+  const requestRef = useRef({ gameId, playerColor, playerRating, opening, lines });
+  useEffect(() => {
+    requestRef.current = { gameId, playerColor, playerRating, opening, lines };
+  });
 
   useEffect(() => {
-    if (!shouldAsk) return;
+    if (!askFen) return;
     let cancelled = false;
+    const latest = requestRef.current;
     const request = {
-      gameId,
-      fen,
-      playerColor,
-      playerRating: Math.max(100, Math.min(3500, Math.round(playerRating))),
-      opening,
-      lines: lines.map((line) => ({ san: line.steps.map((s) => s.san), eval: line.evalText })),
+      gameId: latest.gameId,
+      fen: askFen,
+      playerColor: latest.playerColor,
+      playerRating: Math.max(100, Math.min(3500, Math.round(latest.playerRating))),
+      opening: latest.opening,
+      lines: latest.lines.map((line) => ({
+        san: line.steps.map((s) => s.san),
+        eval: line.evalText,
+      })),
     };
     queueMicrotask(() => {
-      if (!cancelled) setExplained({ fen, explanations: null, message: null, status: 'loading' });
+      if (!cancelled) setLoadingFen(askFen);
     });
     api
       .coach(request)
       .then((response) => {
         if (cancelled) return;
         setExplained({
-          fen,
+          fen: askFen,
           explanations: response.explanations,
           message: response.explanations
             ? null
@@ -128,12 +139,12 @@ export function useCoach({
         if (cancelled) return;
         const message =
           error instanceof ApiError ? error.message : 'Le serveur du coach ne répond pas.';
-        setExplained({ fen, explanations: null, message, status: 'failed' });
+        setExplained({ fen: askFen, explanations: null, message, status: 'failed' });
       });
     return () => {
       cancelled = true;
     };
-  }, [fen, gameId, lines, opening, playerColor, playerRating, shouldAsk]);
+  }, [askFen]);
 
   const analyse = useCallback(() => setRequested(fen), [fen]);
 
@@ -142,7 +153,7 @@ export function useCoach({
   else if (!myTurn) status = 'waiting';
   else if (lines.length === 0) status = 'engine';
   else if (current) status = current.status;
-  else status = shouldAsk ? 'loading' : 'ready-to-ask';
+  else status = askFen || loadingFen === fen ? 'loading' : 'ready-to-ask';
 
   return {
     status,
