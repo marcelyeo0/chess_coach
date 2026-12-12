@@ -205,6 +205,33 @@ Taux de conversion 0,92 € pour 1 $ (réglable avec `USD_TO_EUR`). Avec le budg
 
 Ces crédits sont aussi dans les écrans « Paramètres et API » et « À propos ». Coach64 n'utilise aucun nom, logo, jeu de pièces ni icône d'un site d'échecs commercial.
 
+## Feuille de route : version publique
+
+Cette branche est la version personnelle : un seul utilisateur, une seule clé d'API, celle du serveur. Rien de ce qui suit n'est implémenté ; le code est seulement préparé pour ne pas bloquer cette évolution :
+
+- toute la configuration propre à l'usage perso (clé, modèle, budget, utilisateur, port, base) passe par [`server/config.ts`](server/config.ts) et des variables d'environnement ;
+- le reste du serveur ne connaît que l'interface `LLMProvider` ([`server/llm/provider.ts`](server/llm/provider.ts)) : on peut ajouter OpenAI, Mistral, etc. sans toucher au coach ni à la revue ;
+- toutes les tables ont une colonne `user_id` (valeur fixe `me` pour l'instant), et chaque requête filtre déjà dessus.
+
+Deux pistes, non tranchées :
+
+### Piste 1 : chacun apporte sa clé (BYOK)
+
+- **Clé chiffrée côté serveur** : l'utilisateur saisit sa clé une fois, le serveur la chiffre (par exemple AES-GCM avec une clé maîtresse hors de la base) et l'utilise pour ses appels. Il faut une authentification, une rotation de la clé maîtresse et une politique claire en cas de fuite de la base.
+- **Clé stockée seulement dans le navigateur** : la clé ne quitte pas le poste et est envoyée à chaque requête au serveur, qui la transmet sans la garder (ou le navigateur appelle l'API directement si le fournisseur l'autorise). Moins de responsabilité côté serveur, mais la clé est exposée à tout script de la page : il faut une politique de sécurité du contenu stricte et aucune dépendance douteuse.
+- Dans les deux cas, le coût est payé par l'utilisateur ; le suivi de consommation reste utile, par utilisateur.
+
+### Piste 2 : abonnement
+
+- **Authentification** : comptes utilisateurs, sessions, réinitialisation du mot de passe ou connexion par un fournisseur d'identité ; `user_id` devient l'identifiant réel.
+- **Paiement** : Stripe (abonnement mensuel, webhooks pour activer ou couper l'accès, factures).
+- **Quotas par utilisateur** : budget mensuel ou nombre d'appels par formule, appliqués par le serveur à partir de `llm_calls` ; choix du modèle selon la formule (par exemple Haiku pour l'offre d'entrée).
+- La clé reste celle du service : la marge dépend du modèle et du cache, d'où l'intérêt des estimations déjà en place.
+
+### Licence : Stockfish et la GPLv3
+
+Stockfish est sous GPLv3. Pour un usage personnel, rien à faire. Si l'application est **distribuée** (servie à d'autres personnes, le moteur WASM étant envoyé dans leur navigateur), il faut respecter la GPLv3 pour Stockfish : fournir son code source (ou un lien vers la version exacte), garder sa licence et ses mentions, et ne pas restreindre les droits des utilisateurs sur ce composant. La question ouverte est la portée sur le reste de l'application : un moteur exécuté dans un worker séparé et piloté par le protocole UCI est souvent considéré comme un programme distinct, mais ce point dépend de la façon dont il est intégré et distribué. Options possibles : publier tout Coach64 sous GPLv3, garder le moteur nettement séparé et documenter cette séparation, ou faire tourner l'analyse côté serveur (la GPLv3 ne l'impose pas pour un service en ligne, contrairement à l'AGPL). Le choix reste à faire, idéalement avec un avis juridique.
+
 ## Maquette
 
 La maquette validée est dans [`docs/maquette/`](docs/maquette/README-maquette.md). Les choix techniques non imposés sont notés dans [`docs/decisions.md`](docs/decisions.md).
