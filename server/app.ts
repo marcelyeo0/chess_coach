@@ -1,16 +1,30 @@
 import { Hono } from 'hono';
-import type { AppConfig } from './config';
+import { HTTPException } from 'hono/http-exception';
+import type { ServerContext } from './context';
+import { LlmNotConfiguredError } from './llm/provider';
+import { settingsRoutes } from './routes/settings';
+import { usageRoutes } from './routes/usage';
 
 /** Builds the HTTP application. Kept separate from the listener so tests can call it directly. */
-export function createApp(config: AppConfig) {
+export function createApp(ctx: ServerContext) {
   const app = new Hono().basePath('/api');
 
   app.get('/health', (c) =>
     c.json({
       status: 'ok',
-      llmConfigured: Boolean(config.anthropicApiKey),
+      llmConfigured: Boolean(ctx.config.anthropicApiKey),
     }),
   );
+
+  app.route('/', settingsRoutes(ctx));
+  app.route('/', usageRoutes(ctx));
+
+  app.onError((error, c) => {
+    if (error instanceof HTTPException) return error.getResponse();
+    if (error instanceof LlmNotConfiguredError) return c.json({ error: error.message }, 503);
+    console.error(error);
+    return c.json({ error: 'Erreur interne du serveur' }, 500);
+  });
 
   return app;
 }
